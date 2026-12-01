@@ -276,6 +276,15 @@ main{display:flex;flex-direction:column;margin:auto 0;min-height:0}
   background:var(--cream-2);border:1px solid var(--line);font-size:12.5px;font-weight:700;color:var(--ink);
 }
 .chip-link:hover{background:var(--rose-soft);border-color:var(--rose);text-decoration:none}
+
+/* ── 완성작 쇼케이스 ───────────────────────────── */
+.show-list{display:flex;flex-direction:column;gap:14px}
+.show-card{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:#FCF9F5}
+.show-card video{display:block;width:100%;max-height:56vh;background:#1E1715}
+.show-body{padding:12px 14px 14px;display:flex;flex-direction:column;gap:6px}
+.show-title{font-size:13.5px;font-weight:800;line-height:1.45;display:flex;gap:8px;align-items:flex-start;flex-wrap:wrap}
+.show-desc{margin:0;font-size:12.5px;line-height:1.55;color:var(--ink-soft)}
+.show-links{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
 </style>
 </head>
 <body>
@@ -285,7 +294,7 @@ main{display:flex;flex-direction:column;margin:auto 0;min-height:0}
       <div class="brand-badge">🏛️</div>
       <div>
         <h1>김상순 님의 IroKAI 오피스</h1>
-        <p>상순 님 펫과 지니(ㅈ)가 함께 일하는 여섯 개의 공간</p>
+        <p>상순 님 펫과 지니(ㅈ)가 지나온 여섯 개의 공간 · 끝난 작업만 모아 둔 쇼케이스</p>
       </div>
     </div>
     <div class="top-controls">
@@ -311,23 +320,23 @@ main{display:flex;flex-direction:column;margin:auto 0;min-height:0}
         </div>
 
         <button class="pin" style="left:22%;top:22%" data-room="lecture">🎓 강의실</button>
-        <button class="pin" style="left:77%;top:30%" data-room="memo">📝 메모·일정</button>
+        <button class="pin" style="left:77%;top:30%" data-room="memo">🗂 완료 기록</button>
         <button class="pin main-pin" style="left:50%;top:45%" data-room="jinny">💼 지니 비서실</button>
         <button class="pin" style="left:15%;top:68%" data-room="books">📚 작은 책방</button>
-        <button class="pin" style="left:47%;top:78%" data-room="studio">🎬 AI 영상·치비</button>
+        <button class="pin" style="left:47%;top:78%" data-room="studio">🎬 영상 쇼케이스</button>
         <button class="pin" style="left:78%;top:66%" data-room="klaunch">🚀 K-런치 랩</button>
       </div>
 
       <nav class="dock" aria-label="공간 바로가기">
         <button class="dock-btn" data-room="jinny"><span class="ico">💼</span>지니 비서실</button>
-        <button class="dock-btn" data-room="memo"><span class="ico">📝</span>메모·일정</button>
+        <button class="dock-btn" data-room="memo"><span class="ico">🗂</span>완료 기록</button>
         <button class="dock-btn" data-room="lecture"><span class="ico">🎓</span>강의실</button>
         <button class="dock-btn" data-room="books"><span class="ico">📚</span>작은 책방</button>
-        <button class="dock-btn" data-room="studio"><span class="ico">🎬</span>영상·치비</button>
+        <button class="dock-btn" data-room="studio"><span class="ico">🎬</span>영상 쇼케이스</button>
         <button class="dock-btn" data-room="klaunch"><span class="ico">🚀</span>K-런치 랩</button>
       </nav>
     </section>
-    <p class="foot-note">파일 하나로 어디서든 실행 · 체크리스트와 메모는 이 브라우저에 자동 저장됩니다</p>
+    <p class="foot-note">파일 하나로 어디서든 실행 · 완성해서 남은 작업물만 모아 두는 페이지입니다</p>
   </main>
 </div>
 
@@ -355,88 +364,71 @@ const PET_SHEETS = {
 
 const ZONES = [
   { id:"jinny",   x:50, y:56, sheet:"s3", frame:1, say:"지니랑 세팅 체크 중 💻" },
-  { id:"lecture", x:27, y:36, sheet:"s3", frame:0, say:"12/2 강의 리허설 중 🎤" },
+  { id:"lecture", x:27, y:36, sheet:"s3", frame:0, say:"지난 강의 기록 정리 중 🎤" },
   { id:"books",   x:21, y:74, sheet:"s3", frame:2, say:"전자책 서재 정리 중 📚" },
-  { id:"studio",  x:48, y:86, sheet:"s3", frame:4, say:"치비 쇼츠 촬영 중 🎬" },
+  { id:"studio",  x:48, y:86, sheet:"s3", frame:4, say:"완성작 상영 중 🎬" },
   { id:"klaunch", x:75, y:72, sheet:"s3", frame:1, say:"수익화 8종 가동 중 🚀" },
-  { id:"memo",    x:76, y:41, sheet:"s3", frame:3, say:"잠깐 커피 타임 ☕" }
+  { id:"memo",    x:76, y:41, sheet:"s3", frame:3, say:"완료 기록 넘겨 보는 중 🗂" }
 ];
 
 const ROOMS = {
   jinny: {
     ico: "💼",
     title: "지니 비서실",
-    sub: "핑크빛 지니(ㅈ)가 챙기는 노트북 · PC 완결 추적 본부",
+    sub: "지니가 세팅을 끝내 둔 노트북과 PC 작업 환경",
     render() {
       return `
         <div class="sec">
-          <h3>🔧 노트북 · PC 미완결 설치 추적 (완결 선언 전까지 유지)</h3>
-          <div id="setup-list" style="display:flex;flex-direction:column;gap:7px"></div>
-        </div>
-        <div class="sec">
-          <h3>📌 지니가 같이 챙기는 핵심</h3>
+          <h3>💻 지니가 세팅해 둔 작업 환경</h3>
           <ul class="list">
-            <li><span class="tag done">PC 완료</span> D:\AI작업 올모아 플러그인 7종 · Remotion · 이음오피스 CLI</li>
-            <li><span class="tag wait">노트북 대기</span> Claude Code 실행 확인 · AI 영상 편집자 5종 · 스킬 3종 동기화</li>
-            <li><span class="tag wait">카드 변경</span> Mastercard •••• 4724 만료 → Google Cloud·Gamma·Claude 등 5곳 교체</li>
+            <li><span class="tag done">가능</span> 노트북 터미널 실행 — 노트북에서 터미널을 열어 AI 도구를 그대로 돌릴 수 있습니다</li>
+            <li><span class="tag done">가능</span> 텔레그램으로 PC 작업 — 텔레그램에 메시지를 보내면 PC에서 작업이 돌아갑니다</li>
           </ul>
         </div>
       `;
-    },
-    after() {
-      renderChecklist("setup-list", "irokai_setup_v1", [
-        "노트북: Claude Code 터미널 재확인 (claude 실행)",
-        "노트북: AI 영상 편집자 5종 (Remotion·HyperFrames·FFmpeg·Whisper·yt-dlp)",
-        "노트북: 개인정보 가리기 앱 (ai-privacy-guard) 제작·배포",
-        "노트북: IroKAI Lab 전자책 플랫폼 (irokai-ebook) 착수",
-        "노트북·PC: 앱 스킬 3종 (민원·강의소통·실무키트) 동기화",
-        "노트북·PC: 텔레그램 웹 · 코덱스 웹 · 한국법 MCP 연결"
-      ]);
     }
   },
   memo: {
-    ico: "📝",
-    title: "메모 · 일정 라운지",
-    sub: "통창 시티뷰 앞에서 정리하는 이번 주 일정과 빠른 메모",
+    ico: "🗂",
+    title: "완료 기록 아카이브",
+    sub: "접수·제출까지 끝난 기록만 남겨 두는 서랍",
     render() {
       return `
         <div class="sec">
-          <h3>📅 이번 주 주요 일정</h3>
+          <h3>🗂 접수 · 제출 완료</h3>
           <ul class="list">
-            <li><span class="tag wait">12/1(화) 13:00</span> 대한상공회의소 「2027 유통산업 전망 세미나」 (현장 접수 문의: 02-6050-3114)</li>
-            <li><span class="tag wait">12/2(수) 13:00</span> 노사발전재단 Zoom 3시간 강의 (43장 교안 · 쉬운 말 대조표)</li>
-            <li><span class="tag wait">12/4(금) 23:59</span> 한성대 이형용 교수 기말 1p 계획서 제출</li>
-            <li><span class="tag wait">12/5(토)</span> 이형용 5분 발표 + 방용성 2차 발표</li>
-            <li><span class="tag wait">12/6(일) 10:00</span> SCENE 숏드라마 공모전 착수</li>
-            <li><span class="tag">12/12(토)</span> 한성대 동계 공동학술대회</li>
+            <li><span class="tag done">접수 완료</span> 국가시범도시 AI 실증 공모전 5-2 제안서 (11/27)</li>
+            <li><span class="tag done">접수 완료</span> 밀양아리랑 AI 포스터 공모 (11/26)</li>
+            <li><span class="tag done">제출 완료</span> 한성대 동계 공동학술대회 발표자료 8장 발송 (11/28)</li>
+            <li><span class="tag done">제출 완료</span> 최재용 교수 전자책 URL 패들렛 (11/27)</li>
+            <li><span class="tag done">게시 완료</span> 전자책 홍보 60초 쇼츠 유튜브 공개 (11/27)</li>
           </ul>
         </div>
         <div class="sec">
-          <h3>✍️ 내 빠른 메모장 (브라우저 자동 저장)</h3>
-          <form class="memo-form" id="memo-form">
-            <input id="memo-input" placeholder="떠오른 아이디어나 할 일을 적고 엔터..." autocomplete="off">
-            <button type="submit">추가</button>
-          </form>
-          <div id="memo-list" style="display:flex;flex-direction:column;gap:6px"></div>
+          <h3>📄 완성된 문서 자산</h3>
+          <ul class="list">
+            <li><span class="tag done">완성</span> AI 실무 프롬프트 실행 모음집 v1.1 · 스킬 3종 활용표 v2 (11/30)</li>
+            <li><span class="tag done">완성</span> 올모아 클로드 플러그인 7가지 정리본 (11/27)</li>
+            <li><span class="tag done">완성</span> 톡쏘장식 강의제작법 · 코칭 분야 정리 (11/27)</li>
+          </ul>
         </div>
       `;
-    },
-    after() {
-      initMemo("irokai_memos_v1");
     }
   },
   lecture: {
     ico: "🎓",
     title: "IroKAI Lab 강의실",
-    sub: "대형 프레젠테이션 보드가 있는 교육 · 대학원 · 공식 채널 허브",
+    sub: "지나온 강의와 공식 채널을 모아 둔 교육 허브",
     render() {
       return `
         <div class="sec">
-          <h3>🎤 출강 · 대학원 핵심 자료</h3>
+          <h3>🎤 지난 강의 실적 (완료)</h3>
           <ul class="list">
-            <li><span class="tag">12/2 줌 강의</span> 노사발전재단 『생성형 AI 문서 작성 실습』 43장 PPTX + 쉬운 말 대조표</li>
-            <li><span class="tag done">제출 완료</span> 최재용 교수 전자책 URL 패들렛 (11/27 완료) · 학술대회 8장 PPT (11/28 발송)</li>
-            <li><span class="tag wait">준비 완료</span> 이형용 교수 기말 계획서 2쪽 (표지+내용 1p DOCX/PDF)</li>
+            <li><span class="tag done">완료</span> 파주 자유초 AI·로봇 캠프 — 초등 1학년 40분 AR·3D 수업 포함 (11/10~12)</li>
+            <li><span class="tag done">납품</span> 신림동 삼모아트센터 『AI 실무 1시간』 31장 교안 (11/15)</li>
+            <li><span class="tag done">완료</span> 토크장 AI 멘토링 12시간 — 영등포 (11/13)</li>
+            <li><span class="tag done">납품</span> 파리바게트 예산 파트 강의자료 36장 확장본 (11/11)</li>
+            <li><span class="tag done">완료</span> 줌 직무교육 — 대학 면접·자소서 가이드와 프롬프트 세트 (11/17)</li>
           </ul>
         </div>
         <div class="sec">
@@ -456,45 +448,73 @@ const ROOMS = {
   books: {
     ico: "📚",
     title: "작은 책방 (전자책 서재)",
-    sub: "누구나 부담 없이 전자책을 내는 IroKAI Lab 출판 서재",
+    sub: "IroKAI Lab이 직접 쓰고 출간한 전자책 서재",
     render() {
       return `
         <div class="sec">
-          <h3>📖 김상순 님의 전자책 컬렉션</h3>
+          <h3>📖 출간한 전자책</h3>
           <ul class="list">
-            <li><span class="tag done">출간 완료</span> 『소상공인을 위한 정책 연계형 AI 컨설팅』 (부크크 서점 입점)</li>
-            <li><span class="tag wait">조판 완료</span> 『강사를 위한 AI 업무 자동화』 (A5 202쪽 · 판권지 확정 대기)</li>
+            <li><span class="tag done">출간 완료</span> 『소상공인을 위한 정책 연계형 AI 컨설팅』 — 부크크 서점 입점</li>
           </ul>
+          <div class="chips" style="margin-top:10px">
+            <a class="chip-link" href="https://bookk.co.kr/bookStore/6b0045d0b720bb8e598c9b31" target="_blank" rel="noopener">📚 부크크 서점에서 보기</a>
+          </div>
         </div>
         <div class="sec">
-          <h3>🤝 호연 원우님 협업 & 작은 책방 플랜</h3>
+          <h3>🎬 책 소개 영상</h3>
           <ul class="list">
-            <li><span class="tag">플랫폼</span> IroKAI Lab 전자책 제작 툴 + 출간작 모음 '작은 책방' 웹 구축</li>
-            <li><span class="tag">목표</span> 비싸지 않게 누구나 쉽게 자기 전자책을 완성할 수 있는 구조</li>
+            <li><span class="tag done">완성</span> 『소상공인을 위한 정책 연계형 AI 컨설팅』 60초 쇼츠 (세로 9:16)</li>
           </ul>
+          <div class="chips" style="margin-top:10px">
+            <a class="chip-link" href="https://youtube.com/shorts/JdRLPs2Xfdo" target="_blank" rel="noopener">▶️ 유튜브 쇼츠로 보기</a>
+            <a class="chip-link" href="media/ebook_shorts.mp4" download>⬇️ MP4로 받기</a>
+          </div>
         </div>
       `;
     }
   },
   studio: {
     ico: "🎬",
-    title: "AI 영상 · 치비 스튜디오",
-    sub: "얼굴 노출 없이 3D 치비 캐릭터로 만드는 쇼츠 · 공모전 스튜디오",
+    title: "AI 영상 · 완성작 쇼케이스",
+    sub: "끝난 영상만 모아 두는 상영관 — 완성본을 바로 재생해 보세요",
     render() {
       return `
         <div class="sec">
-          <h3>🧸 3D 치비 캐릭터 · 유튜브 쇼츠 포맷</h3>
-          <ul class="list">
-            <li><span class="tag done">소스 완비</span> 상순 님 3D 치비 캐릭터 투명 PNG 32종 + 움직이는 HTML 펫</li>
-            <li><span class="tag">콘텐츠 전략</span> 인스타·페북·틱톡 모션 중심 · 유튜브 쇼츠는 치비 화자 포맷</li>
-          </ul>
+          <h3>🏁 영상 공모전 트랙 · 완성작</h3>
+          <div class="show-list">
+            <div class="show-card">
+              <video controls preload="metadata" playsinline poster="media/busan_aikbeauty_poster.jpg">
+                <source src="media/busan_aikbeauty.mp4" type="video/mp4">
+                이 브라우저에서는 영상이 재생되지 않습니다. 아래 MP4 링크로 받아 주세요.
+              </video>
+              <div class="show-body">
+                <div class="show-title"><span class="tag done">완성</span>「AI K-뷰티」 60초 — 부산 미래 직업·평생교육 AI 영상 공모전</div>
+                <p class="show-desc">부산의 미래 뷰티 일자리와 AI 교육 현장을 60초로 담은 AI 생성 영상. 가로 16:9 · 59초 · AI 이미지·영상 생성으로 제작.</p>
+                <div class="show-links">
+                  <a class="chip-link" href="media/busan_aikbeauty.mp4" download>⬇️ MP4로 받기</a>
+                </div>
+              </div>
+            </div>
+            <div class="show-card">
+              <video controls preload="metadata" playsinline>
+                <source src="media/ebook_shorts.mp4" type="video/mp4">
+                이 브라우저에서는 영상이 재생되지 않습니다. 아래 MP4 링크로 받아 주세요.
+              </video>
+              <div class="show-body">
+                <div class="show-title"><span class="tag done">완성</span>전자책 홍보 쇼츠 「소상공인을 위한 정책 연계형 AI 컨설팅」 60초</div>
+                <p class="show-desc">Remotion으로 만든 세로 9:16 · 60초 책 소개 쇼츠. 유튜브 쇼츠에 공개로 올려 둔 영상입니다.</p>
+                <div class="show-links">
+                  <a class="chip-link" href="https://youtube.com/shorts/JdRLPs2Xfdo" target="_blank" rel="noopener">▶️ 유튜브에서 보기</a>
+                  <a class="chip-link" href="media/ebook_shorts.mp4" download>⬇️ MP4로 받기</a>
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
         <div class="sec">
-          <h3>🎥 12월 AI 영상 공모전 트랙</h3>
+          <h3>🧸 3D 치비 캐릭터</h3>
           <ul class="list">
-            <li><span class="tag wait">12/2 마감</span> Artefact AI 영화제 《Offline Grandma》 (패키지 완성 · 영상 제작/출품)</li>
-            <li><span class="tag wait">12/23 마감</span> 부산 「AI K-뷰티」 60초 영상 (완성 · 검수 후 구글폼 접수)</li>
-            <li><span class="tag wait">12/13 · 12/31</span> VIVID RE:PLAY · SCENE 숏드라마 (12/6 착수 예정)</li>
+            <li><span class="tag done">소스 완비</span> 3D 치비 캐릭터 투명 PNG 32포즈 + 움직이는 HTML 펫 (이 페이지에서 움직이는 펫)</li>
           </ul>
         </div>
       `;
@@ -503,7 +523,7 @@ const ROOMS = {
   klaunch: {
     ico: "🚀",
     title: "K-런치 수익화 · GEO 랩",
-    sub: "대면 강의를 줄이고 자동으로 돌아가는 수익화 파이프라인 연구실",
+    sub: "대면 강의를 줄이고 자동으로 돌아가는 수익화 연구실",
     render() {
       return `
         <div class="sec">
@@ -517,26 +537,18 @@ const ROOMS = {
           </ul>
         </div>
         <div class="sec">
-          <h3>💰 8가지 수익화 승인 체크리스트</h3>
-          <div id="rev-list" style="display:flex;flex-direction:column;gap:7px"></div>
+          <h3>✅ 이미 끝난 수익화 결과</h3>
+          <ul class="list">
+            <li><span class="tag done">입점</span> 부크크 전자책 『소상공인을 위한 정책 연계형 AI 컨설팅』</li>
+            <li><span class="tag done">게시</span> 유튜브 쇼츠 「60초 미리보기」 공개</li>
+            <li><span class="tag done">운영</span> 티스토리 GEO 블로그 · 벨로그 · 네이버 블로그</li>
+            <li><span class="tag done">완성</span> AI 실무 프롬프트 모음집 · 스킬 3종 활용표</li>
+          </ul>
         </div>
       `;
-    },
-    after() {
-      renderChecklist("rev-list", "irokai_revenue_v1", [
-        "1. 카카오톡 이모티콘 승인 (3D 치비 캐릭터 활용)",
-        "2. 블로그 애드센스 / 수익화 승인 (티스토리 GEO)",
-        "3. 유튜브 수익화 승인 (치비 화자 AI 쇼츠)",
-        "4. 부크크 전자책 정식 판매 수익화",
-        "5. 소상공인 AI 마케팅(GEO) 플랫폼 (양구농사꾼·과일나라 모델)",
-        "6. IroKAI Lab '작은 책방' 전자책 플랫폼",
-        "7. 개인정보 가리기 앱 (ai-privacy-guard) 유료/구독 모델",
-        "8. AI 실무 프롬프트·스킬 패키지 판매"
-      ]);
     }
   }
 };
-
 /* ── Pet Movement & Animation ───────────────────────────── */
 const petEl = document.getElementById("pet");
 const spriteEl = document.getElementById("pet-sprite");
