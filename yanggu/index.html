@@ -1,0 +1,1126 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>양구농사꾼 — 양구 감자·고구마로 만든 수제 빵</title>
+<meta name="description" content="강원도 양구 씨앤엘영농조합법인이 만드는 양구농사꾼 감자빵·고구마빵·옥수수빵·양구사과빵. 국산 100% 쌀가루와 국산 감자로 만든 냉동 수제 빵.">
+<meta name="theme-color" content="#17564f">
+<style>
+:root{
+  /* 브랜드 기준색: 양구농사꾼 청록 */
+  --teal-900:#0e3d39;
+  --teal-800:#134b46;
+  --teal-700:#17564f;
+  --teal-600:#1d6a61;
+  --teal-400:#5d9b8f;
+  --teal-200:#bcd6d0;
+  --teal-100:#e6efec;
+  --teal-50:#f1f7f5;
+
+  /* 감자 계열: 베이지·브라운 */
+  --beige-700:#7d5a2f;
+  --beige-600:#96703d;
+  --beige-500:#bb8f57;
+  --beige-200:#e6d3b8;
+  --beige-100:#f7efe3;
+
+  /* 치즈 계열: 주황 */
+  --orange-700:#9c5320;
+  --orange-600:#b9682c;
+  --orange-500:#cd7c38;
+  --orange-200:#efd0b2;
+  --orange-100:#fbeee0;
+
+  /* 자색 계열: 자주·보라 */
+  --berry-700:#6a2437;
+  --berry-600:#7f2c42;
+  --berry-500:#96384f;
+  --berry-200:#dcbcc6;
+  --berry-100:#f7e8ec;
+
+  --ink:#2a2420;
+  --ink-soft:#4a413a;
+  --muted:#736558;
+  --line:#e6ddd1;
+  --line-soft:#f0e8de;
+  --ivory:#fdfaf5;
+  --white:#fff;
+
+  --radius-l:22px;
+  --radius-m:16px;
+  --radius-s:10px;
+  --shadow-s:0 1px 2px rgba(42,36,32,.05), 0 6px 18px -12px rgba(42,36,32,.28);
+  --shadow-m:0 2px 6px rgba(42,36,32,.06), 0 22px 40px -28px rgba(42,36,32,.45);
+  --max:1140px;
+}
+
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:76px}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+body{
+  margin:0;
+  background:var(--ivory);
+  color:var(--ink);
+  font-family:"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic","맑은 고딕",system-ui,-apple-system,"Segoe UI",sans-serif;
+  font-size:clamp(15px,.4vw + 14px,17px);
+  line-height:1.72;
+  letter-spacing:-.01em;
+  -webkit-font-smoothing:antialiased;
+  word-break:keep-all;
+}
+img{max-width:100%;display:block}
+a{color:var(--teal-700);text-decoration:none}
+a:hover{text-decoration:underline;text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--teal-600);outline-offset:3px;border-radius:6px}
+h1,h2,h3,h4{margin:0;line-height:1.3;letter-spacing:-.03em;font-weight:700}
+p{margin:0}
+ul,ol{margin:0;padding:0;list-style:none}
+
+.wrap{width:100%;max-width:var(--max);margin-inline:auto;padding-inline:clamp(18px,5vw,32px)}
+
+/* ---------- header ---------- */
+.site-header{
+  position:sticky;top:0;z-index:50;
+  background:rgba(253,250,245,.88);
+  backdrop-filter:saturate(150%) blur(10px);
+  -webkit-backdrop-filter:saturate(150%) blur(10px);
+  border-bottom:1px solid var(--line-soft);
+  transition:box-shadow .25s ease;
+}
+.site-header.is-scrolled{box-shadow:0 8px 24px -20px rgba(42,36,32,.5)}
+.header-inner{
+  display:flex;align-items:center;gap:16px;
+  min-height:64px;
+}
+.brand{display:flex;align-items:baseline;gap:9px;color:var(--teal-800)}
+.brand:hover{text-decoration:none}
+.brand-mark{font-weight:800;font-size:1.16rem;letter-spacing:-.045em}
+.brand-sub{
+  font-size:.62rem;letter-spacing:.18em;text-transform:uppercase;
+  color:var(--teal-400);font-weight:600;
+}
+.header-nav{display:none;gap:26px;margin-left:auto}
+.header-nav a{
+  color:var(--ink-soft);font-size:.94rem;font-weight:500;
+  padding:6px 0;border-bottom:2px solid transparent;
+}
+.header-nav a:hover{color:var(--teal-700);text-decoration:none;border-bottom-color:var(--teal-200)}
+.store-link{
+  margin-left:auto;
+  display:inline-flex;align-items:center;gap:6px;
+  background:var(--teal-700);color:#fff;
+  font-size:.86rem;font-weight:600;
+  padding:9px 15px;border-radius:999px;
+  transition:background .2s ease,transform .2s ease;
+}
+.store-link:hover{background:var(--teal-800);text-decoration:none;transform:translateY(-1px)}
+@media (min-width:820px){
+  .header-nav{display:flex}
+  .store-link{margin-left:0}
+}
+
+/* ---------- hero ---------- */
+.hero{
+  position:relative;
+  background:
+    radial-gradient(120% 90% at 85% 0%, rgba(93,155,143,.35) 0%, rgba(93,155,143,0) 60%),
+    radial-gradient(90% 70% at 0% 100%, rgba(187,143,87,.20) 0%, rgba(187,143,87,0) 55%),
+    linear-gradient(160deg,var(--teal-900) 0%,var(--teal-800) 55%,var(--teal-700) 100%);
+  color:#f6f2ea;
+  overflow:hidden;
+}
+.hero::after{
+  content:"";position:absolute;inset:auto -10% -60% -10%;height:60%;
+  background:radial-gradient(60% 100% at 50% 0%, rgba(255,255,255,.06), transparent 70%);
+  pointer-events:none;
+}
+.hero-inner{
+  position:relative;z-index:1;
+  display:grid;gap:clamp(28px,5vw,56px);
+  padding-block:clamp(40px,7vw,84px) clamp(44px,7vw,80px);
+  align-items:center;
+}
+@media (min-width:900px){
+  .hero-inner{grid-template-columns:1.05fr .95fr;gap:clamp(32px,4vw,64px)}
+}
+.eyebrow{
+  font-size:.76rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;
+  color:var(--beige-500);
+}
+.hero .eyebrow{color:#cbb08a}
+.hero h1{
+  font-size:clamp(1.9rem,6.4vw,3.4rem);
+  font-weight:800;letter-spacing:-.045em;line-height:1.22;
+  margin-top:14px;
+}
+.hero h1 em{font-style:normal;color:#e8cfa8}
+.hero-lead{
+  margin-top:20px;max-width:34em;
+  font-size:clamp(.97rem,1.6vw,1.06rem);
+  color:#dfe9e4;line-height:1.85;
+}
+.hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  padding:13px 22px;border-radius:999px;
+  font-weight:700;font-size:.95rem;line-height:1;
+  border:1.5px solid transparent;
+  transition:transform .2s ease,background .2s ease,color .2s ease,border-color .2s ease;
+}
+.btn:hover{text-decoration:none;transform:translateY(-2px)}
+.btn-primary{background:#f8f2e7;color:var(--teal-800);border-color:#f8f2e7}
+.btn-primary:hover{background:#fff;border-color:#fff;color:var(--teal-900)}
+.btn-ghost{background:transparent;color:#f0e9dc;border-color:rgba(240,233,220,.45)}
+.btn-ghost:hover{border-color:#f0e9dc;background:rgba(255,255,255,.06)}
+.btn-teal{background:var(--teal-700);color:#fff}
+.btn-teal:hover{background:var(--teal-800);color:#fff}
+.btn-line{background:#fff;color:var(--teal-700);border-color:var(--teal-200)}
+.btn-line:hover{border-color:var(--teal-600);background:var(--teal-50)}
+
+.hero-facts{
+  display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:32px;
+  font-size:.86rem;color:#cfdcd6;
+}
+.hero-facts li{display:flex;align-items:center;gap:8px}
+.hero-facts li::before{
+  content:"";width:5px;height:5px;border-radius:50%;
+  background:var(--beige-500);flex:none;
+}
+.hero-media{
+  margin:0;position:relative;
+  border-radius:var(--radius-l);
+  overflow:hidden;
+  border:1px solid rgba(246,242,234,.22);
+  box-shadow:0 30px 60px -34px rgba(0,0,0,.6);
+  background:#0b322f;
+}
+.hero-media img{
+  width:100%;height:100%;
+  aspect-ratio:1/1;
+  object-fit:cover;
+  background:#0b322f;
+}
+
+/* ---------- sections ---------- */
+.section{padding-block:clamp(56px,8.5vw,110px)}
+.section + .section{border-top:1px solid var(--line-soft)}
+.section-head{max-width:44em;margin-bottom:clamp(28px,4vw,48px)}
+.section-head h2{
+  font-size:clamp(1.5rem,3.6vw,2.2rem);
+  margin-top:12px;letter-spacing:-.04em;
+}
+.section-head p.lead{margin-top:14px;color:var(--muted);font-size:1rem;line-height:1.85}
+.section-head .eyebrow{color:var(--teal-600)}
+.section-contact .section-head .eyebrow{color:#cbb08a}
+
+/* ---------- signature cards ---------- */
+.signature-grid{display:grid;gap:clamp(20px,3vw,32px)}
+@media (min-width:780px){.signature-grid{grid-template-columns:1fr 1fr}}
+.sig-card{
+  position:relative;
+  background:var(--white);
+  border:1px solid var(--line);
+  border-radius:var(--radius-l);
+  overflow:hidden;
+  box-shadow:var(--shadow-s);
+  display:flex;flex-direction:column;
+  transition:transform .25s ease,box-shadow .25s ease;
+}
+.sig-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-m)}
+.sig-card .band{height:7px;background:var(--tone,var(--beige-500))}
+.sig-media{
+  margin:0;background:var(--tone-soft,var(--beige-100));
+}
+.sig-media img{
+  width:100%;aspect-ratio:1/1;object-fit:cover;
+}
+.sig-body{padding:clamp(20px,3.4vw,32px);display:flex;flex-direction:column;gap:14px;flex:1}
+.sig-tag{
+  align-self:flex-start;
+  font-size:.72rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--tone-deep,var(--beige-700));
+  background:var(--tone-soft,var(--beige-100));
+  padding:5px 11px;border-radius:999px;
+}
+.sig-body h3{font-size:clamp(1.32rem,2.6vw,1.62rem)}
+.sig-meta{
+  font-size:.86rem;color:var(--muted);
+  display:flex;flex-wrap:wrap;gap:6px 14px;
+}
+.sig-meta span{display:inline-flex;align-items:center;gap:6px}
+.sig-meta span + span::before{content:"";width:3px;height:3px;border-radius:50%;background:var(--line);margin-right:2px}
+.sig-desc{color:var(--ink-soft);font-size:.95rem;line-height:1.85}
+.price-row{
+  margin-top:auto;
+  display:flex;align-items:baseline;justify-content:space-between;gap:12px;
+  padding-top:16px;border-top:1px dashed var(--line);
+}
+.price-label{font-size:.8rem;color:var(--muted);letter-spacing:.04em}
+.price-value{font-size:1.34rem;font-weight:800;color:var(--tone-deep,var(--beige-700));letter-spacing:-.03em}
+.price-value small{font-size:.72rem;font-weight:600;margin-left:3px;color:var(--muted);letter-spacing:0}
+.sig-body .btn{align-self:flex-start}
+
+/* tone helpers */
+.tone-beige{--tone:var(--beige-500);--tone-deep:var(--beige-700);--tone-soft:var(--beige-100);--tone-line:var(--beige-200)}
+.tone-orange{--tone:var(--orange-500);--tone-deep:var(--orange-700);--tone-soft:var(--orange-100);--tone-line:var(--orange-200)}
+.tone-berry{--tone:var(--berry-500);--tone-deep:var(--berry-700);--tone-soft:var(--berry-100);--tone-line:var(--berry-200)}
+.tone-teal{--tone:var(--teal-600);--tone-deep:var(--teal-800);--tone-soft:var(--teal-100);--tone-line:var(--teal-200)}
+
+/* ---------- lineup ---------- */
+.lineup{display:grid;gap:clamp(16px,2.6vw,24px)}
+@media (min-width:620px){.lineup{grid-template-columns:1fr 1fr}}
+@media (min-width:1000px){.lineup{grid-template-columns:repeat(3,1fr)}}
+.p-card{
+  display:flex;flex-direction:column;
+  background:var(--white);border:1px solid var(--line);
+  border-radius:var(--radius-m);overflow:hidden;
+  box-shadow:var(--shadow-s);
+  transition:transform .25s ease,box-shadow .25s ease;
+}
+.p-card:hover{transform:translateY(-3px);box-shadow:var(--shadow-m)}
+.p-card .band{height:5px;background:var(--tone)}
+.p-card figure{margin:0;background:var(--tone-soft)}
+.p-card figure img{width:100%;aspect-ratio:1/1;object-fit:cover}
+.p-body{padding:18px 18px 20px;display:flex;flex-direction:column;gap:10px;flex:1}
+.p-body h3{font-size:1.16rem}
+.p-meta{font-size:.82rem;color:var(--muted)}
+.p-desc{font-size:.9rem;color:var(--ink-soft);line-height:1.8}
+.p-price{
+  margin-top:auto;padding-top:12px;border-top:1px dashed var(--line);
+  font-size:.9rem;color:var(--muted);display:flex;justify-content:space-between;gap:10px;
+}
+.p-price b{color:var(--tone-deep);font-size:1rem;letter-spacing:-.02em}
+
+/* details */
+.p-details{border-top:1px solid var(--line-soft);background:var(--tone-soft)}
+.p-details summary{
+  cursor:pointer;list-style:none;
+  padding:12px 18px;
+  font-size:.84rem;font-weight:700;color:var(--tone-deep);
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+}
+.p-details summary::-webkit-details-marker{display:none}
+.p-details summary::after{
+  content:"+";font-weight:700;font-size:1.05rem;line-height:1;
+  color:var(--tone-deep);
+  transition:transform .2s ease;
+}
+.p-details[open] summary::after{content:"–"}
+.p-details summary:hover{background:rgba(255,255,255,.5)}
+.p-details-inner{padding:4px 18px 20px;display:grid;gap:16px}
+.nutri{
+  width:100%;border-collapse:collapse;font-size:.82rem;background:#fff;
+  border-radius:var(--radius-s);overflow:hidden;
+}
+.nutri caption{
+  caption-side:top;text-align:left;
+  font-size:.74rem;font-weight:700;letter-spacing:.08em;
+  color:var(--tone-deep);padding-bottom:7px;
+}
+.nutri th,.nutri td{padding:7px 11px;text-align:left;border-bottom:1px solid var(--line-soft)}
+.nutri th{font-weight:500;color:var(--muted);width:46%}
+.nutri td{text-align:right;font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums}
+.nutri tr:last-child th,.nutri tr:last-child td{border-bottom:0}
+.ing-block{background:#fff;border-radius:var(--radius-s);padding:12px 13px}
+.ing-block h4{font-size:.74rem;letter-spacing:.08em;color:var(--tone-deep);margin-bottom:6px}
+.ing-block p{font-size:.8rem;line-height:1.75;color:var(--ink-soft)}
+.ing-block .note{display:block;margin-top:7px;font-size:.74rem;color:var(--muted)}
+
+.lineup-note{
+  margin-top:22px;font-size:.84rem;color:var(--muted);
+  background:var(--teal-50);border:1px solid var(--teal-200);
+  border-left:4px solid var(--teal-600);
+  border-radius:var(--radius-s);
+  padding:13px 16px;line-height:1.7;
+}
+
+/* ---------- features ---------- */
+.feature-grid{display:grid;gap:clamp(14px,2.2vw,20px)}
+@media (min-width:560px){.feature-grid{grid-template-columns:1fr 1fr}}
+@media (min-width:900px){.feature-grid{grid-template-columns:repeat(3,1fr)}}
+.feature{
+  background:var(--white);border:1px solid var(--line);border-radius:var(--radius-m);
+  padding:24px 22px;
+  box-shadow:var(--shadow-s);
+}
+.feature .ico{
+  width:42px;height:42px;border-radius:12px;
+  display:grid;place-items:center;margin-bottom:14px;
+  background:var(--teal-100);color:var(--teal-700);
+}
+.feature .ico svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.feature h3{font-size:1.02rem;margin-bottom:6px}
+.feature p{font-size:.88rem;color:var(--muted);line-height:1.75}
+
+/* ---------- process ---------- */
+.split{
+  display:grid;gap:clamp(26px,4vw,52px);align-items:start;
+}
+@media (min-width:900px){.split{grid-template-columns:1fr 1fr}}
+.split-media{
+  margin:0;border-radius:var(--radius-l);overflow:hidden;
+  border:1px solid var(--line);box-shadow:var(--shadow-s);background:var(--beige-100);
+}
+.split-media img{width:100%;object-fit:cover;display:block}
+.split-media figcaption{
+  padding:11px 14px;background:var(--white);
+  border-top:1px solid var(--line-soft);
+}
+.process-gallery{display:grid;gap:12px;grid-template-columns:1fr 1fr}
+.process-gallery figure{
+  margin:0;border-radius:var(--radius-m);overflow:hidden;
+  border:1px solid var(--line);background:var(--white);box-shadow:var(--shadow-s);
+}
+.process-gallery img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}
+.process-gallery figcaption{
+  padding:9px 12px;background:var(--white);
+  font-size:.76rem;font-weight:700;color:var(--teal-700);letter-spacing:.01em;
+}
+.process-gallery .pg-wide{grid-column:1 / -1}
+.process-gallery .pg-wide img{aspect-ratio:16/9}
+.process-gallery .fig-note{grid-column:1 / -1;margin-top:0}
+.steps{display:grid;gap:0;counter-reset:step}
+.steps li{
+  position:relative;
+  display:grid;grid-template-columns:auto 1fr;gap:14px;
+  padding:0 0 18px 0;
+}
+.steps li::before{
+  counter-increment:step;content:counter(step,decimal-leading-zero);
+  width:34px;height:34px;border-radius:50%;
+  display:grid;place-items:center;
+  background:var(--teal-100);color:var(--teal-700);
+  font-size:.76rem;font-weight:800;letter-spacing:.02em;
+  border:1px solid var(--teal-200);
+}
+.steps li:not(:last-child)::after{
+  content:"";position:absolute;left:16.5px;top:36px;bottom:2px;
+  width:1px;background:var(--line);
+}
+.steps h3{font-size:.98rem;margin-bottom:3px}
+.steps p{font-size:.86rem;color:var(--muted);line-height:1.7}
+
+/* ---------- story ---------- */
+.story-grid{display:grid;gap:clamp(26px,4vw,48px)}
+@media (min-width:880px){.story-grid{grid-template-columns:1.05fr .95fr;align-items:start}}
+.quote{
+  border-left:4px solid var(--beige-500);
+  padding:4px 0 4px 20px;
+  font-size:clamp(1.02rem,2.2vw,1.16rem);
+  font-weight:600;color:var(--teal-800);line-height:1.75;
+  letter-spacing:-.02em;
+}
+.timeline{margin-top:26px;display:grid;gap:0}
+.timeline li{
+  display:grid;grid-template-columns:auto 1fr;gap:16px;
+  padding-bottom:18px;position:relative;
+}
+.timeline li:not(:last-child)::after{
+  content:"";position:absolute;left:5px;top:16px;bottom:0;width:1px;background:var(--line);
+}
+.timeline .dot{
+  width:11px;height:11px;border-radius:50%;margin-top:7px;
+  background:var(--teal-600);box-shadow:0 0 0 4px var(--teal-100);flex:none;
+}
+.timeline .year{font-weight:800;color:var(--teal-700);font-size:.86rem;letter-spacing:.04em}
+.timeline p{font-size:.9rem;color:var(--ink-soft);line-height:1.7}
+.awards{
+  margin-top:24px;background:var(--white);border:1px solid var(--line);
+  border-radius:var(--radius-m);padding:20px;
+}
+.awards h3{font-size:.9rem;letter-spacing:.02em;margin-bottom:10px;color:var(--beige-700)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips li{
+  font-size:.78rem;color:var(--ink-soft);
+  background:var(--beige-100);border:1px solid var(--beige-200);
+  padding:5px 11px;border-radius:999px;
+}
+.fig-note{font-size:.74rem;color:var(--muted);margin-top:9px}
+
+/* ---------- shipping ---------- */
+.ship-grid{display:grid;gap:clamp(16px,2.4vw,22px)}
+@media (min-width:680px){.ship-grid{grid-template-columns:1fr 1fr}}
+.ship-card{
+  background:var(--white);border:1px solid var(--line);
+  border-radius:var(--radius-m);padding:24px 22px;
+  box-shadow:var(--shadow-s);
+}
+.ship-card h3{
+  font-size:.98rem;margin-bottom:12px;color:var(--teal-800);
+  display:flex;align-items:center;gap:9px;
+}
+.ship-card h3::before{
+  content:"";width:6px;height:6px;border-radius:50%;background:var(--beige-500);
+}
+.ship-card dl{margin:0;display:grid;gap:9px}
+.ship-card dt{font-size:.78rem;color:var(--muted);letter-spacing:.04em}
+.ship-card dd{margin:0 0 4px;font-size:.92rem;color:var(--ink-soft)}
+.ship-card dd:last-of-type{margin-bottom:0}
+.cook{display:grid;gap:9px;margin-top:4px}
+.cook li{
+  font-size:.88rem;color:var(--ink-soft);line-height:1.7;
+  padding-left:14px;position:relative;
+}
+.cook li::before{
+  content:"";position:absolute;left:0;top:.72em;width:5px;height:5px;border-radius:50%;
+  background:var(--orange-500);
+}
+
+/* ---------- contact ---------- */
+.section-contact{
+  background:
+    radial-gradient(100% 80% at 100% 0%, rgba(93,155,143,.28), transparent 60%),
+    linear-gradient(150deg,var(--teal-900),var(--teal-700));
+  color:#f2ece1;
+}
+.section-contact .section-head h2{color:#fbf6ec}
+.section-contact .section-head p.lead{color:#d7e2dc}
+.section-contact .eyebrow{color:#cbb08a}
+.contact-grid{display:grid;gap:clamp(22px,4vw,44px)}
+@media (min-width:860px){.contact-grid{grid-template-columns:1.05fr .95fr}}
+.contact-list{display:grid;gap:14px}
+.contact-list li{
+  display:grid;grid-template-columns:88px 1fr;gap:14px;
+  padding-bottom:14px;border-bottom:1px solid rgba(242,236,225,.14);
+  font-size:.94rem;
+}
+.contact-list li:last-child{border-bottom:0;padding-bottom:0}
+.contact-list .k{
+  font-size:.74rem;letter-spacing:.14em;text-transform:uppercase;
+  color:#a9c4bb;padding-top:4px;font-weight:700;
+}
+.contact-list .v{color:#f4efe6;line-height:1.65}
+.contact-list .v a{color:#f4efe6;border-bottom:1px solid rgba(244,239,230,.35)}
+.contact-list .v a:hover{text-decoration:none;border-bottom-color:#f4efe6}
+.contact-list .v a,.biz-info span{overflow-wrap:anywhere}
+.contact-list .v small{display:block;color:#b9cbc4;font-size:.8rem;margin-top:3px;letter-spacing:.01em}
+.contact-cta{
+  background:rgba(255,255,255,.06);
+  border:1px solid rgba(242,236,225,.2);
+  border-radius:var(--radius-l);
+  padding:clamp(22px,3.4vw,30px);
+  display:grid;gap:14px;align-content:start;
+}
+.contact-cta h3{font-size:1.06rem;color:#fbf6ec}
+.contact-cta p{font-size:.9rem;color:#cfdcd6;line-height:1.75}
+.contact-cta .btn-primary{justify-self:start}
+.biz-info{
+  margin-top:clamp(30px,5vw,48px);
+  padding-top:22px;border-top:1px solid rgba(242,236,225,.16);
+  font-size:.78rem;color:#a9c4bb;line-height:1.9;
+}
+.biz-info span{display:inline-block;margin-right:14px}
+
+/* ---------- footer ---------- */
+.site-footer{
+  background:var(--teal-900);color:#9fb6ae;
+  padding-block:30px;
+  font-size:.78rem;
+}
+.footer-inner{display:grid;gap:10px}
+@media (min-width:700px){.footer-inner{grid-template-columns:1fr auto;align-items:center}}
+.site-footer strong{color:#e7ded0;font-weight:700;letter-spacing:-.02em}
+.site-footer a{color:#c7d8d1}
+
+.skip{
+  position:absolute;left:-9999px;top:0;
+  background:#fff;color:var(--teal-800);padding:10px 16px;z-index:100;
+}
+.skip:focus{left:8px;top:8px;border-radius:8px}
+</style>
+</head>
+<body id="top">
+<a class="skip" href="#products">제품으로 바로 가기</a>
+
+<header class="site-header" id="siteHeader">
+  <div class="wrap header-inner">
+    <a class="brand" href="#top">
+      <span class="brand-mark">양구농사꾼</span>
+      <span class="brand-sub">Yanggu Farmer</span>
+    </a>
+    <nav class="header-nav" aria-label="주요 메뉴">
+      <a href="#products">제품</a>
+      <a href="#features">특징</a>
+      <a href="#process">만드는 과정</a>
+      <a href="#shipping">유통·보관</a>
+      <a href="#contact">문의</a>
+    </nav>
+    <a class="store-link" href="https://smartstore.naver.com/cnlcorp" target="_blank" rel="noopener">스마트스토어</a>
+  </div>
+</header>
+
+<main>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap hero-inner">
+      <div>
+        <p class="eyebrow">강원도 양구 · ㈜씨앤엘영농조합법인</p>
+        <h1>양구 감자·고구마로<br>만든 <em>수제 빵</em></h1>
+        <p class="hero-lead">
+          국산 감자 세 품종을 황금비율로 블렌딩하고, 밀가루 대신 국산 쌀가루로 반죽해
+          매일 소량씩 구워냅니다. 방부제와 인공색소 없이, 한 입에 진짜 감자 맛을 그대로 담았습니다.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#products">제품 보기</a>
+          <a class="btn btn-ghost" href="https://smartstore.naver.com/cnlcorp" target="_blank" rel="noopener">스마트스토어에서 구매</a>
+        </div>
+        <ul class="hero-facts">
+          <li>국산 감자·고구마 100%</li>
+          <li>HACCP 인증 제조시설</li>
+          <li>−18°C 냉동 보관</li>
+        </ul>
+      </div>
+      <figure class="hero-media">
+        <img src="images/hero.jpg" alt="양구농사꾼 감자빵·고구마빵·사과빵과 양구 특산물이 차려진 야외 테이블 사진" width="1000" height="1000">
+      </figure>
+    </div>
+  </section>
+
+  <!-- SIGNATURE -->
+  <section class="section" id="products">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Signature</p>
+        <h2>대표 제품 두 가지</h2>
+        <p class="lead">
+          양구농사꾼을 처음 만나는 두 가지 맛입니다. 진짜 감자 모양 그대로 구운 원조 감자빵과,
+          프리미엄 치즈 5종을 채운 치즈 감자빵.
+        </p>
+      </div>
+
+      <div class="signature-grid">
+
+        <article class="sig-card tone-beige">
+          <div class="band" aria-hidden="true"></div>
+          <figure class="sig-media">
+            <img src="images/potato-original.jpg" alt="양구농사꾼 원조 감자빵 — 선물 포장 박스와 감자 모양 빵, 단면 사진" width="1000" height="1000">
+          </figure>
+          <div class="sig-body">
+            <span class="sig-tag">원조 감자빵</span>
+            <h3>겉은 쫀득, 속은 담백한<br>기본 감자빵</h3>
+            <p class="sig-meta">
+              <span>1개 50g</span>
+              <span>100g당 247kcal</span>
+            </p>
+            <p class="sig-desc">
+              홍감자·백감자·노랑감자 세 품종을 황금비율로 섞어 진짜 감자 모양 그대로 빚었습니다.
+              밀가루 없이 국산 쌀가루로 반죽하고, 구운 감자에 흰강낭콩을 더해 속을 채워
+              쫀득하고 담백한 저당 디저트로 완성했습니다.
+            </p>
+            <div class="price-row">
+              <span class="price-label">10개입 기준</span>
+              <span class="price-value">23,900<small>원</small></span>
+            </div>
+            <a class="btn btn-teal" href="https://smartstore.naver.com/cnlcorp" target="_blank" rel="noopener">스마트스토어에서 보기</a>
+          </div>
+        </article>
+
+        <article class="sig-card tone-orange">
+          <div class="band" aria-hidden="true"></div>
+          <figure class="sig-media">
+            <img src="images/potato-cheese.jpg" alt="양구농사꾼 치즈 감자빵 — 선물 포장 박스와 치즈 속이 보이는 단면 사진" width="1000" height="1000">
+          </figure>
+          <div class="sig-body">
+            <span class="sig-tag">치즈 감자빵</span>
+            <h3>치즈 5종을 채운<br>진하고 부드러운 맛</h3>
+            <p class="sig-meta">
+              <span>1개 100g</span>
+              <span>100g당 300kcal</span>
+            </p>
+            <p class="sig-desc">
+              모짜렐라·체다·고우다·카망베르·파르미지아노, 프리미엄 치즈 5종을 넣어
+              진하고 고소한 풍미를 살렸습니다. 한 입에 우유 한 잔에 해당하는 단백질을 담았습니다.
+            </p>
+            <div class="price-row">
+              <span class="price-label">10개입 기준</span>
+              <span class="price-value">29,940<small>원</small></span>
+            </div>
+            <a class="btn btn-teal" href="https://smartstore.naver.com/cnlcorp" target="_blank" rel="noopener">스마트스토어에서 보기</a>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- LINEUP -->
+  <section class="section" id="lineup">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Lineup</p>
+        <h2>전체 제품</h2>
+        <p class="lead">
+          감자·고구마·옥수수·사과, 양구에서 나는 재료로 만든 다섯 가지 빵입니다.
+          카드의 색 띠는 제품 계열을 나타냅니다 — 베이지(감자·옥수수), 주황(치즈), 자주(고구마·사과).
+        </p>
+      </div>
+
+      <div class="lineup">
+
+        <!-- 원조 감자빵 -->
+        <article class="p-card tone-beige">
+          <div class="band" aria-hidden="true"></div>
+          <figure><img src="images/potato-original.jpg" alt="원조 감자빵 포장 박스와 감자 모양 빵 사진" width="1000" height="1000" loading="lazy"></figure>
+          <div class="p-body">
+            <h3>원조 감자빵</h3>
+            <p class="p-meta">1개 50g · 1입/5입/10입/100입 · 100g당 247kcal</p>
+            <p class="p-desc">국산 감자 세 품종을 황금비율로 블렌딩한 시그니처. 국산 쌀가루 반죽으로 쫀득하고 담백합니다.</p>
+            <p class="p-price"><span>10개입</span><b>23,900원</b></p>
+          </div>
+          <details class="p-details">
+            <summary>영양·원재료 보기</summary>
+            <div class="p-details-inner">
+              <table class="nutri">
+                <caption>영양성분 (100g 기준)</caption>
+                <tbody>
+                  <tr><th scope="row">열량</th><td>247kcal</td></tr>
+                  <tr><th scope="row">탄수화물</th><td>41g</td></tr>
+                  <tr><th scope="row">당류</th><td>4g</td></tr>
+                  <tr><th scope="row">단백질</th><td>4g</td></tr>
+                  <tr><th scope="row">지방</th><td>8g</td></tr>
+                  <tr><th scope="row">나트륨</th><td>184mg</td></tr>
+                </tbody>
+              </table>
+              <div class="ing-block">
+                <h4>주요 원재료</h4>
+                <p>감자 27.45%(국산), 흰강낭콩 앙금, 정제수, 버터(뉴질랜드산), 국산 쌀가루, 콩가루(백태 국산 100%), 검정깨(흑임자 국산 100%), 아몬드분말, 가공유크림
+                  <span class="note">전체 원재료 및 함량은 제품 포장 표기를 따릅니다.</span></p>
+              </div>
+            </div>
+          </details>
+        </article>
+
+        <!-- 치즈 감자빵 -->
+        <article class="p-card tone-orange">
+          <div class="band" aria-hidden="true"></div>
+          <figure><img src="images/potato-cheese.jpg" alt="치즈 감자빵 포장 박스와 단면 사진" width="1000" height="1000" loading="lazy"></figure>
+          <div class="p-body">
+            <h3>치즈 감자빵</h3>
+            <p class="p-meta">1개 100g · 1입/5입/10입/100입 · 100g당 300kcal</p>
+            <p class="p-desc">모짜렐라·체다·고우다·카망베르·파르미지아노 5종 치즈를 채운 고단백 프리미엄 감자빵.</p>
+            <p class="p-price"><span>10개입</span><b>29,940원</b></p>
+          </div>
+          <details class="p-details">
+            <summary>영양·원재료 보기</summary>
+            <div class="p-details-inner">
+              <table class="nutri">
+                <caption>영양성분 (100g 기준)</caption>
+                <tbody>
+                  <tr><th scope="row">열량</th><td>300kcal</td></tr>
+                  <tr><th scope="row">탄수화물</th><td>32g</td></tr>
+                  <tr><th scope="row">당류</th><td>6g</td></tr>
+                  <tr><th scope="row">단백질</th><td>4g</td></tr>
+                  <tr><th scope="row">지방</th><td>11g</td></tr>
+                  <tr><th scope="row">나트륨</th><td>300mg</td></tr>
+                </tbody>
+              </table>
+              <div class="ing-block">
+                <h4>주요 원재료</h4>
+                <p>모짜렐라치즈(이탈리아산), 자연치즈, 감자, 국산 쌀가루, 버터, 가공유크림, 콩가루(백태 국산 100%), 검정깨(흑임자 국산 100%)
+                  <span class="note">전체 원재료 및 함량은 제품 포장 표기를 따릅니다.</span></p>
+              </div>
+            </div>
+          </details>
+        </article>
+
+        <!-- 고구마빵 -->
+        <article class="p-card tone-berry">
+          <div class="band" aria-hidden="true"></div>
+          <figure><img src="images/sweetpotato.jpg" alt="고구마빵 — 자색 껍질과 고구마 소가 보이는 단면 사진" width="1000" height="1000" loading="lazy"></figure>
+          <div class="p-body">
+            <h3>고구마빵</h3>
+            <p class="p-meta">1개 100g · 1입/5입/10입/100입 · 100g당 263kcal</p>
+            <p class="p-desc">국산 고구마를 황금비율로 블렌딩해 자연 그대로의 달큰한 맛을 살렸습니다.</p>
+            <p class="p-price"><span>가격</span><b>스마트스토어 문의</b></p>
+          </div>
+          <details class="p-details">
+            <summary>영양·원재료 보기</summary>
+            <div class="p-details-inner">
+              <table class="nutri">
+                <caption>영양성분 (100g 기준)</caption>
+                <tbody>
+                  <tr><th scope="row">열량</th><td>263kcal</td></tr>
+                  <tr><th scope="row">탄수화물</th><td>41g</td></tr>
+                  <tr><th scope="row">당류</th><td>19g</td></tr>
+                  <tr><th scope="row">단백질</th><td>5g</td></tr>
+                  <tr><th scope="row">지방</th><td>10g</td></tr>
+                  <tr><th scope="row">나트륨</th><td>259mg</td></tr>
+                </tbody>
+              </table>
+              <div class="ing-block">
+                <h4>주요 원재료</h4>
+                <p>고구마(국산) 28.59%, 정제수, 자색고구마분말, 통단팥, 설탕, 물엿, 국산 쌀가루, 벌꿀, 아몬드분말, 가공유크림, 콩가루(백태 국산 100%), 검정깨(흑임자 국산 100%)
+                  <span class="note">전체 원재료 및 함량은 제품 포장 표기를 따릅니다.</span></p>
+              </div>
+            </div>
+          </details>
+        </article>
+
+        <!-- 옥수수빵 -->
+        <article class="p-card tone-beige">
+          <div class="band" aria-hidden="true"></div>
+          <figure><img src="images/corn.jpg" alt="옥수수빵 — 옥수수 알갱이 무늬의 빵과 단면 사진" width="1000" height="1000" loading="lazy"></figure>
+          <div class="p-body">
+            <h3>옥수수빵</h3>
+            <p class="p-meta">1개 100g · 1입/5입/10입/100입 · 100g당 270kcal</p>
+            <p class="p-desc">국산 옥수수 알갱이와 자연치즈를 넣어 탱글하게 씹히고 풍미가 가득합니다.</p>
+            <p class="p-price"><span>가격</span><b>스마트스토어 문의</b></p>
+          </div>
+          <details class="p-details">
+            <summary>영양·원재료 보기</summary>
+            <div class="p-details-inner">
+              <table class="nutri">
+                <caption>영양성분 (100g 기준)</caption>
+                <tbody>
+                  <tr><th scope="row">열량</th><td>270kcal</td></tr>
+                  <tr><th scope="row">탄수화물</th><td>45g</td></tr>
+                  <tr><th scope="row">당류</th><td>7g</td></tr>
+                  <tr><th scope="row">단백질</th><td>5g</td></tr>
+                  <tr><th scope="row">지방</th><td>9g</td></tr>
+                  <tr><th scope="row">나트륨</th><td>259mg</td></tr>
+                </tbody>
+              </table>
+              <div class="ing-block">
+                <h4>주요 원재료</h4>
+                <p>자연치즈(이탈리아산), 무농약 옥수수토리콘[옥수수(국산)], 황옥수수(국산), 옥수수그리츠, 정제수, 쇼트닝, 물엿, 살균전란액, 식용유지류, 정제소금, 천연향신료(치자분말)
+                  <span class="note">전체 원재료 및 함량은 제품 포장 표기를 따릅니다.</span></p>
+              </div>
+            </div>
+          </details>
+        </article>
+
+        <!-- 양구사과빵 -->
+        <article class="p-card tone-berry">
+          <div class="band" aria-hidden="true"></div>
+          <figure><img src="images/apple.jpg" alt="양구사과빵 — 사과 모양 빵과 사과 소 단면 사진" width="1000" height="1000" loading="lazy"></figure>
+          <div class="p-body">
+            <h3>양구사과빵</h3>
+            <p class="p-meta">1개 100g · 1입/5입/10입/100입 · 100g당 286kcal</p>
+            <p class="p-desc">양구 사과의 아삭한 향을 촉촉한 빵에 담았습니다. 사과 모양 그대로, 양구농사꾼에서만 만나는 빵.</p>
+            <p class="p-price"><span>가격</span><b>스마트스토어 문의</b></p>
+          </div>
+          <details class="p-details">
+            <summary>영양·원재료 보기</summary>
+            <div class="p-details-inner">
+              <table class="nutri">
+                <caption>영양성분 (100g 기준)</caption>
+                <tbody>
+                  <tr><th scope="row">열량</th><td>286kcal</td></tr>
+                  <tr><th scope="row">탄수화물</th><td>49g</td></tr>
+                  <tr><th scope="row">당류</th><td>18g</td></tr>
+                  <tr><th scope="row">단백질</th><td>2g</td></tr>
+                  <tr><th scope="row">지방</th><td>10g</td></tr>
+                  <tr><th scope="row">나트륨</th><td>242mg</td></tr>
+                </tbody>
+              </table>
+              <div class="ing-block">
+                <h4>주요 원재료</h4>
+                <p>사과(국산), 자연치즈, 정제수, 설탕, 쇼트닝, 물엿, 살균전란액, 국산 쌀가루, 꿀, 홍국쌀가루, 정제소금
+                  <span class="note">전체 원재료 및 함량은 제품 포장 표기를 따릅니다.</span></p>
+              </div>
+            </div>
+          </details>
+        </article>
+
+      </div>
+
+      <p class="lineup-note">
+        표시된 가격은 원조 감자빵·치즈 감자빵 10개입 기준이며, 나머지 제품의 가격과 구성은
+        <a href="https://smartstore.naver.com/cnlcorp" target="_blank" rel="noopener">스마트스토어</a>에서 확인하실 수 있습니다.
+        영양성분은 100g 기준, 중량은 1개 기준입니다.
+      </p>
+    </div>
+  </section>
+
+  <!-- FEATURES -->
+  <section class="section" id="features">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Why Yanggu Farmer</p>
+        <h2>빵 하나에도 지키는 것</h2>
+        <p class="lead">재료는 국산으로, 반죽은 쌀가루로, 보관은 냉동으로. 아이부터 어른까지 안심하고 먹을 수 있는 간식으로 만들었습니다.</p>
+      </div>
+
+      <div class="feature-grid">
+        <div class="feature">
+          <div class="ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M12 21s7-4.4 7-10V5l-7-2-7 2v6c0 5.6 7 10 7 10Z"/><path d="m9 11.5 2 2 4-4.5"/></svg>
+          </div>
+          <h3>국산 재료 100%</h3>
+          <p>감자·고구마·옥수수·사과 모두 강원도 양구와 국내산만 사용합니다. 원산지는 제품 표기에 그대로 적었습니다.</p>
+        </div>
+        <div class="feature">
+          <div class="ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg>
+          </div>
+          <h3>방부제·밀가루·색소 없음</h3>
+          <p>방부제, 밀가루, 인공감미료, 인공색소를 넣지 않았습니다. 반죽은 국산 100% 쌀가루로 만들어 쫀득한 결피가 살아 있습니다.</p>
+        </div>
+        <div class="feature">
+          <div class="ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M4 20V9l8-5 8 5v11"/><path d="M9 20v-6h6v6"/></svg>
+          </div>
+          <h3>HACCP 인증 시설</h3>
+          <p>HACCP 인증을 받은 제조시설에서 만들고, 강원도지사 인증 우수농산물을 사용합니다. 급식·단체용으로도 적합한 안전식품입니다.</p>
+        </div>
+        <div class="feature">
+          <div class="ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M12 3v18"/><path d="M8 7h8M8 12h8M8 17h8"/><path d="M5 21 12 3l7 18"/></svg>
+          </div>
+          <h3>−18°C 이하 냉동 보관</h3>
+          <p>갓 구운 빵을 바로 얼려 신선도를 지킵니다. 유통기한은 제조일로부터 12개월입니다.</p>
+        </div>
+        <div class="feature">
+          <div class="ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><rect x="4" y="7" width="16" height="12" rx="2"/><path d="M4 11h16"/><path d="M9 7V5h6v2"/></svg>
+          </div>
+          <h3>1인 소포장</h3>
+          <p>1입·5입·10입·100입으로 나누어 하나씩 개별 포장했습니다. 필요한 만큼만 꺼내 먹기 좋습니다.</p>
+        </div>
+        <div class="feature">
+          <div class="ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="11" rx="2"/><path d="M7 8V6a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v2"/><path d="M7 13h4"/></svg>
+          </div>
+          <h3>전자레인지로 간단히</h3>
+          <p>에어프라이어 180°C에서 10~15분, 전자레인지 700W에서 1분 30초면 충분합니다. 차갑게 먹어도 부드러운 식감이 유지됩니다.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROCESS -->
+  <section class="section" id="process">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Process</p>
+        <h2>만드는 과정</h2>
+        <p class="lead">반죽부터 포장까지, HACCP 기준에 맞춰 한 단계씩 손을 거칩니다. 감자 모양도, 쫀득한 결피도 그 과정에서 나옵니다.</p>
+      </div>
+
+      <div class="split">
+        <div class="process-gallery">
+          <figure>
+            <img src="images/process-01.jpg" alt="국산 감자를 썰어 원료를 준비하는 모습" loading="lazy">
+            <figcaption>국산 감자 원료</figcaption>
+          </figure>
+          <figure>
+            <img src="images/process-02.jpg" alt="국산 쌀가루로 반죽하는 모습" loading="lazy">
+            <figcaption>반죽</figcaption>
+          </figure>
+          <figure>
+            <img src="images/process-03.jpg" alt="구운 감자로 소를 만드는 모습" loading="lazy">
+            <figcaption>소 만들기</figcaption>
+          </figure>
+          <figure>
+            <img src="images/process-04.jpg" alt="반죽에 콩가루를 입혀 감자 모양으로 성형하는 모습" loading="lazy">
+            <figcaption>성형 · 코팅</figcaption>
+          </figure>
+          <figure class="pg-wide">
+            <img src="images/process-05.jpg" alt="회전식 컨벡션 오븐에서 빵을 굽는 모습" loading="lazy">
+            <figcaption>굽기</figcaption>
+          </figure>
+          <p class="fig-note">양구농사꾼 제조 현장 — 원료 준비부터 굽기까지.</p>
+        </div>
+
+        <ol class="steps">
+          <li><div><h3>반죽</h3><p>국산 쌀가루와 타피오카 전분으로 쫀득한 겉피를 반죽합니다.</p></div></li>
+          <li><div><h3>감자 굽기</h3><p>고품질 국산 감자를 슬라이스해 골고루 구워 속 재료를 준비합니다.</p></div></li>
+          <li><div><h3>소 만들기</h3><p>구운 감자에 흰강낭콩을 더해 진하고 꽉 찬 소를 만듭니다.</p></div></li>
+          <li><div><h3>성형</h3><p>감자빵 성형기로 소와 겉피를 감자 모양으로 균일하게 빚습니다.</p></div></li>
+          <li><div><h3>코팅</h3><p>반죽에 고소한 볶은 콩가루를 입혀 진짜 감자 같은 겉모습을 냅니다.</p></div></li>
+          <li><div><h3>굽기</h3><p>회전식 컨벡션 오븐에서 최적 온도로 노릇하고 고르게 굽습니다.</p></div></li>
+          <li><div><h3>검수</h3><p>터지거나 찢어진 빵을 골라내고 포장실로 옮깁니다.</p></div></li>
+          <li><div><h3>개별 포장</h3><p>자동 실링으로 하나씩 위생 포장합니다.</p></div></li>
+          <li><div><h3>최종 포장</h3><p>5입·10입·벌크 등 규격별로 담아 전용 박스에 출고합니다.</p></div></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- STORY -->
+  <section class="section" id="story">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Our Story</p>
+        <h2>양구에서 시작한 감자빵</h2>
+      </div>
+
+      <div class="story-grid">
+        <div>
+          <p class="quote">“처음 만난 그 느낌, 원조 감자빵의 맛과 가치를 정직하게 이야기했습니다.”</p>
+          <ol class="timeline">
+            <li>
+              <span class="dot" aria-hidden="true"></span>
+              <div>
+                <p class="year">2006</p>
+                <p>㈜씨앤엘영농조합법인 설립. 양구의 맑은 물과 공기, 건강한 토양에서 농산물을 기르며 출발했습니다.</p>
+              </div>
+            </li>
+            <li>
+              <span class="dot" aria-hidden="true"></span>
+              <div>
+                <p class="year">2020</p>
+                <p>친환경 농산물 종합유통센터(APC)를 준공하고, 양구농사꾼 원조 감자빵을 선보였습니다.</p>
+              </div>
+            </li>
+            <li>
+              <span class="dot" aria-hidden="true"></span>
+              <div>
+                <p class="year">2024 – 현재</p>
+                <p>위탁 생산에서 직접 제조·직판으로 전환해, 만드는 사람과 파는 사람이 같은 곳에 있습니다.</p>
+              </div>
+            </li>
+          </ol>
+          <div class="awards">
+            <h3>인증과 수상</h3>
+            <ul class="chips">
+              <li>HACCP 인증</li>
+              <li>ISO 9001:2015</li>
+              <li>친환경농산물 인증</li>
+              <li>농림축산식품부 장관 표창</li>
+              <li>강원도 일자리 대상</li>
+              <li>농산물품평회 대상</li>
+            </ul>
+            <p class="fig-note">제품 기술서의 인증·수상 페이지를 근거로 정리했습니다.</p>
+          </div>
+        </div>
+
+        <figure class="split-media">
+          <img src="images/story.jpg" alt="양구에서 난 감자·고구마·옥수수·사과를 바구니에 담은 모습" width="1000" height="1000" loading="lazy">
+          <figcaption class="fig-note">양구에서 나는 감자·고구마·옥수수·사과로 빵을 만듭니다.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- SHIPPING -->
+  <section class="section" id="shipping">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Shipping &amp; Storage</p>
+        <h2>유통과 보관</h2>
+        <p class="lead">냉동식품입니다. 받으신 뒤에는 바로 냉동 보관하고, 드실 만큼만 꺼내 데워 드세요.</p>
+      </div>
+
+      <div class="ship-grid">
+        <div class="ship-card">
+          <h3>보관·유통</h3>
+          <dl>
+            <dt>보관방법</dt>
+            <dd>−18°C 이하 냉동 보관</dd>
+            <dt>유통기한</dt>
+            <dd>제조일로부터 12개월</dd>
+            <dt>제품 유형</dt>
+            <dd>빵류 (가열하여 섭취하는 냉동식품)</dd>
+            <dt>원산지</dt>
+            <dd>감자·고구마·옥수수·사과 국내산 / 치즈 등 일부 원료는 수입산(제품 표기)</dd>
+            <dt>포장 규격</dt>
+            <dd>1입 / 5입 / 10입 / 100입 (1개 50g 또는 100g)</dd>
+            <dt>발송</dt>
+            <dd>냉동 상태로 발송되는 냉동 택배 상품입니다. 받는 즉시 냉동 보관해 주세요.</dd>
+          </dl>
+        </div>
+
+        <div class="ship-card">
+          <h3>데우는 방법</h3>
+          <ul class="cook">
+            <li><strong>에어프라이어</strong> — 180°C에서 10~15분</li>
+            <li><strong>전자레인지</strong> — 700W 기준 1분 30초 (조리 후 내부가 뜨거우니 주의하세요)</li>
+            <li><strong>그냥 먹어도</strong> — 차갑게 먹어도 부드러운 식감이 유지됩니다</li>
+          </ul>
+          <p class="fig-note">조리 시간은 제품 표기 기준이며, 기기마다 차이가 있을 수 있습니다.</p>
+        </div>
+
+        <div class="ship-card">
+          <h3>만나는 곳</h3>
+          <dl>
+            <dt>온라인</dt>
+            <dd>스마트스토어 · 쿠팡 · G마켓 · 옥션 · 카카오톡쇼핑 · 카페24</dd>
+            <dt>직접 방문</dt>
+            <dd>양구농사꾼 카페<br>강원특별자치도 양구군 양구읍 파로호로 197-30<br>0507-1897-8827</dd>
+          </dl>
+        </div>
+
+        <figure class="split-media">
+          <img src="images/store.jpg" alt="양구농사꾼 원조 감자빵과 치즈 감자빵 개별 포장 제품 사진" width="910" height="595" loading="lazy">
+          <figcaption class="fig-note">한 개씩 개별 포장해 냉동 상태로 출고합니다.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="section section-contact" id="contact">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Contact</p>
+        <h2>주문·납품 문의</h2>
+        <p class="lead">개인 구매는 스마트스토어에서, 급식·단체·납품 문의는 아래 연락처로 받습니다.</p>
+      </div>
+
+      <div class="contact-grid">
+        <ul class="contact-list">
+          <li>
+            <span class="k">제조원</span>
+            <span class="v">㈜씨앤엘영농조합법인<small>양구농사꾼</small></span>
+          </li>
+          <li>
+            <span class="k">주소</span>
+            <span class="v">강원특별자치도 양구군 양구읍 농공단지길 67</span>
+          </li>
+          <li>
+            <span class="k">전화</span>
+            <span class="v"><a href="tel:0334818806">033-481-8806</a>, <a href="tel:0334818809">033-481-8809</a><small>FAX 033-481-8807</small></span>
+          </li>
+          <li>
+            <span class="k">고객센터</span>
+            <span class="v"><a href="tel:15775317">1577-5317</a><small>반품·교환은 제조원 및 구입처로 문의해 주세요.</small></span>
+          </li>
+          <li>
+            <span class="k">온라인</span>
+            <span class="v"><a href="https://smartstore.naver.com/cnlcorp" target="_blank" rel="noopener">smartstore.naver.com/cnlcorp</a></span>
+          </li>
+        </ul>
+
+        <div class="contact-cta">
+          <h3>스마트스토어에서 바로 구매하세요</h3>
+          <p>원조 감자빵 10개입 23,900원, 치즈 감자빵 10개입 29,940원. 그 외 제품과 구성은 스토어에서 확인하실 수 있습니다.</p>
+          <a class="btn btn-primary" href="https://smartstore.naver.com/cnlcorp" target="_blank" rel="noopener">스마트스토어 열기</a>
+        </div>
+      </div>
+
+      <p class="biz-info">
+        <span>상호 ㈜씨앤엘영농조합법인</span>
+        <span>브랜드 양구농사꾼</span>
+        <span>주소 강원특별자치도 양구군 양구읍 농공단지길 67</span>
+        <span>TEL 033-481-8806 / 8809</span>
+        <span>FAX 033-481-8807</span>
+      </p>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <p><strong>양구농사꾼</strong> · ㈜씨앤엘영농조합법인 · 강원특별자치도 양구군 양구읍 농공단지길 67</p>
+    <p>© 양구농사꾼. All rights reserved.</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var header = document.getElementById('siteHeader');
+  if(!header) return;
+  var onScroll = function(){
+    if(window.scrollY > 8){ header.classList.add('is-scrolled'); }
+    else { header.classList.remove('is-scrolled'); }
+  };
+  window.addEventListener('scroll', onScroll, {passive:true});
+  onScroll();
+})();
+</script>
+</body>
+</html>
