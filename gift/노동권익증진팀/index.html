@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>다국어 노동 안내문 도구 — 기획·제작 김상순</title>
+<style>
+  /* These three scripts render badly with some system fonts, so they travel with the page. */
+  @font-face{font-family:"ShKhmer";src:url("NotoSansKhmer-sub.woff") format("woff");font-weight:100 900;font-display:swap}
+  @font-face{font-family:"ShMyanmar";src:url("NotoSansMyanmar-sub.woff") format("woff");font-weight:100 900;font-display:swap}
+  @font-face{font-family:"ShSinhala";src:url("NotoSansSinhala-sub.woff") format("woff");font-weight:100 900;font-display:swap}
+  :root{
+    --bg:#f6f4ef;
+    --card:#ffffff;
+    --ink:#1b1b1f;
+    --ink-soft:#55555f;
+    --line:#e2ded6;
+    --accent:#1f6f54;
+    --accent-soft:#e6f1ec;
+    --warn:#8a4b00;
+    --warn-bg:#fdf3e3;
+    --radius:18px;
+    --f-ui:"Pretendard","Noto Sans KR",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+    --f-intl:"ShKhmer","ShMyanmar","ShSinhala","Pretendard","Noto Sans KR","Noto Sans","Noto Sans Thai","Noto Sans Bengali","Noto Sans Devanagari","Noto Sans Mongolian","Noto Sans CJK SC","Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#14161a; --card:#1d2026; --ink:#f2f2f4; --ink-soft:#b3b6bf;
+      --line:#31353d; --accent:#5fd0a6; --accent-soft:#1b2f28;
+      --warn:#f0b263; --warn-bg:#2b2419;
+    }
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--bg); color:var(--ink);
+    font-family:var(--f-ui);
+    -webkit-text-size-adjust:100%;
+    padding:18px 16px calc(40px + env(safe-area-inset-bottom));
+    line-height:1.55;
+  }
+  .wrap{max-width:560px; margin:0 auto}
+  header h1{font-size:22px; margin:4px 0 6px; letter-spacing:-0.02em}
+  header p{margin:0 0 18px; color:var(--ink-soft); font-size:14px}
+  /* 히어로 색 — 노동권익증진팀은 진초록 계열 */
+  header.no-print{
+    background:linear-gradient(130deg,#0F3B30 0%,#1F6F54 58%,#2E8A6A 100%);
+    color:#fff; padding:24px 20px 18px; margin:-18px -16px 14px;
+    border-radius:0 0 22px 22px;
+  }
+  header.no-print h1{color:#fff}
+  header.no-print p{color:rgba(255,255,255,.88); margin-bottom:0}
+  h2{font-size:16px; margin:22px 0 10px}
+  .step[hidden]{display:none}
+  .grid{display:grid; gap:10px}
+  .sit{grid-template-columns:1fr 1fr}
+  .sit button{
+    display:flex; flex-direction:column; align-items:flex-start; gap:8px;
+    min-height:104px; padding:14px 14px 14px;
+    background:var(--card); color:var(--ink);
+    border:1px solid var(--line); border-radius:var(--radius);
+    font-family:inherit; font-size:15px; font-weight:600; line-height:1.35;
+    text-align:left; cursor:pointer;
+    box-shadow:0 1px 0 rgba(0,0,0,.03);
+  }
+  .sit button .em{font-size:26px; line-height:1}
+  .sit button:active{transform:scale(.985)}
+  .sit button.on{border-color:var(--accent); background:var(--accent-soft)}
+  .lang{grid-template-columns:1fr 1fr}
+  .lang button{
+    display:flex; flex-direction:column; gap:3px;
+    padding:12px 12px; min-height:78px; justify-content:center;
+    background:var(--card); color:var(--ink);
+    border:1px solid var(--line); border-radius:14px;
+    font-family:inherit; text-align:left; cursor:pointer;
+  }
+  .lang .nat{font-size:18px; font-weight:700; font-family:var(--f-intl); line-height:1.3}
+  .lang .kr{font-size:12.5px; color:var(--ink-soft)}
+  .lang .cty{font-size:11.5px; color:var(--ink-soft); opacity:.8}
+  .note{font-size:12px; color:var(--ink-soft); margin:12px 0 0; line-height:1.5}
+  .btn{
+    appearance:none; border:1px solid var(--line); background:var(--card); color:var(--ink);
+    font-family:inherit; font-size:14px; font-weight:600;
+    padding:11px 14px; border-radius:12px; cursor:pointer;
+  }
+  .btn.primary{background:var(--accent); border-color:var(--accent); color:#fff}
+  @media (prefers-color-scheme: dark){ .btn.primary{color:#0b1310} }
+  .toolbar{display:flex; flex-wrap:wrap; gap:8px; margin:6px 0 14px}
+  .badge{
+    display:inline-flex; align-items:center; gap:8px;
+    background:var(--accent-soft); color:var(--accent);
+    border-radius:999px; padding:6px 12px; font-size:13px; font-weight:700; margin-bottom:4px;
+  }
+  .badge .nat{font-family:var(--f-intl); font-weight:700}
+  .guide{
+    background:var(--card); border:1px solid var(--line); border-radius:var(--radius);
+    padding:20px 18px; font-family:var(--f-intl);
+  }
+  .guide .lead{font-size:21px; font-weight:700; line-height:1.5; margin:0 0 16px}
+  .guide .head{font-size:14px; font-weight:700; color:var(--accent); margin:0 0 8px; letter-spacing:.01em}
+  .guide ol{margin:0 0 16px; padding-left:22px}
+  .guide li{margin:0 0 9px; font-size:17px; line-height:1.65}
+  .guide .num{font-size:14px; color:var(--ink-soft); margin:0 0 4px}
+  .guide .contact{font-size:16px; font-weight:700; line-height:1.6; padding:12px 14px;
+    background:var(--warn-bg); color:var(--warn); border-radius:12px; margin:0 0 14px}
+  .guide .foot{font-size:12px; color:var(--ink-soft); margin:0; line-height:1.5}
+  body.big .guide .lead{font-size:26px}
+  body.big .guide li{font-size:21px}
+  body.big .guide .contact{font-size:20px}
+  details{margin:14px 0 0}
+  details summary{cursor:pointer; font-size:14px; font-weight:600; color:var(--ink-soft); padding:8px 0}
+  .ko{background:var(--card); border:1px solid var(--line); border-radius:14px; padding:16px; font-size:15px; line-height:1.65}
+  .ko .lead{font-weight:700; margin:0 0 12px; font-size:16px}
+  .ko .head{font-weight:700; color:var(--accent); font-size:13px; margin:0 0 6px}
+  .ko ol{padding-left:20px; margin:0 0 12px}
+  .ko li{margin-bottom:6px}
+  .ko .contact{font-weight:700; color:var(--warn); background:var(--warn-bg); border-radius:10px; padding:10px 12px; margin:0 0 10px; font-size:14px}
+  .ko .foot{font-size:12px; color:var(--ink-soft); margin:0}
+  .ai{
+    width:100%; margin:18px 0 0; padding:15px; font-size:15px; font-weight:700;
+    background:var(--accent); color:#fff; border:none; border-radius:14px; font-family:inherit; cursor:pointer;
+  }
+  @media (prefers-color-scheme: dark){ .ai{color:#0b1310} }
+  .row{display:flex; gap:8px; flex-wrap:wrap; margin-top:16px}
+  .copypanel{margin:12px 0 0; border:1px solid var(--line); background:var(--card); border-radius:14px; padding:12px}
+  .copypanel p{margin:0 0 8px; font-size:12.5px; color:var(--ink-soft)}
+  .copypanel textarea{
+    width:100%; min-height:132px; resize:vertical; padding:12px;
+    border:1px solid var(--line); border-radius:10px; background:var(--bg); color:var(--ink);
+    font-family:var(--f-intl); font-size:15px; line-height:1.6;
+    -webkit-user-select:text; user-select:text;
+  }
+  .copypanel .close{float:right; margin-top:-2px}
+  .guide, .ko, .copypanel textarea{-webkit-user-select:text; user-select:text}
+  .toast{
+    position:fixed; left:50%; transform:translateX(-50%) translateY(20px);
+    bottom:calc(24px + env(safe-area-inset-bottom));
+    background:#1b1b1f; color:#fff; padding:11px 18px; border-radius:999px;
+    font-size:14px; opacity:0; pointer-events:none; transition:.22s; z-index:20; max-width:90vw; text-align:center;
+  }
+  .toast.show{opacity:1; transform:translateX(-50%) translateY(0)}
+  footer{margin:26px 0 0; font-size:11.5px; color:var(--ink-soft); text-align:center; line-height:1.6}
+  @media (min-width:620px){
+    body{padding-top:34px}
+    .wrap{max-width:860px}
+    .sit{grid-template-columns:repeat(3,1fr)}
+    .lang{grid-template-columns:repeat(4,1fr)}
+    .guide .lead{font-size:24px}
+    .guide li{font-size:18px}
+    header h1{font-size:26px}
+    header p{font-size:15px}
+  }
+  @media print{
+    body{background:#fff; padding:0}
+    .no-print{display:none !important}
+    .guide{border:none; padding:0}
+    .ko{page-break-before:auto}
+    details{display:none}
+    details[open]{display:block}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="no-print">
+    <h1>🌏 다국어 노동 안내문 도구</h1>
+    <p>상황을 고르고 언어를 고르면, 그 언어로 된 안내문이 나옵니다.</p>
+  </header>
+
+  <section class="step" id="step1">
+    <h2>1. 어떤 상황인가요?</h2>
+    <div class="grid sit" id="sitGrid"></div>
+  </section>
+
+  <section class="step" id="step2" hidden>
+    <h2>2. 어떤 언어로 보여 드릴까요?</h2>
+    <div class="grid lang" id="langGrid"></div>
+    <p class="note no-print">언어 순서는 <b>2025년 법무부 통계 기준 비전문취업(E-9) 국적 순</b>입니다. (네팔·캄보디아·베트남·인도네시아·미얀마·태국·필리핀·스리랑카·우즈베키스탄·방글라데시)</p>
+    <div class="row no-print"><button class="btn" id="back1">← 상황 다시 고르기</button></div>
+  </section>
+
+  <section class="step" id="step3" hidden>
+    <div class="badge" id="badge"></div>
+    <h2 id="resultTitle" style="margin-top:0"></h2>
+    <div class="toolbar no-print">
+      <button class="btn" id="copyBtn">복사</button>
+      <button class="btn" id="bigBtn">글자 크게</button>
+      <button class="btn" id="printBtn">인쇄</button>
+    </div>
+    <div class="guide" id="guide" lang="ko"></div>
+    <p class="note">※ 원어민 검수를 거치지 않은 예시 번역입니다. 실제 사용 전에 원어민 확인을 권합니다.</p>
+
+    <details id="koBox">
+      <summary>한국어 원문 보기</summary>
+      <div class="ko" id="koGuide"></div>
+    </details>
+
+    <button class="ai no-print" id="aiBtn">🤖 이 안내문을 AI에게 다듬기</button>
+    <p class="note no-print">누르면 프롬프트가 나옵니다. 길게 눌러 복사한 뒤 챗GPT·클로드에 붙여 넣으세요.</p>
+    <div id="promptBox" class="copypanel no-print" hidden></div>
+
+    <div class="row no-print">
+      <button class="btn" id="back2">← 언어 다시 고르기</button>
+      <button class="btn" id="back3">처음으로</button>
+    </div>
+  </section>
+
+  <footer class="no-print">
+    <p>이 도구는 개인정보를 받지 않고, 입력한 내용을 서버에 보내지 않습니다.</p>
+    <p class="credit">기획·제작 <b>김상순</b> · 이로운코리아 AI콘텐츠연구소 대표 · AI 리터러시·생성형AI 실무 강사 · <a href="mailto:irokailab@gmail.com">irokailab@gmail.com</a></p>
+  </footer>
+  <style>.no-print footer,.credit{font-size:12.5px;color:#6E747D;line-height:1.7;margin:4px 0 0}</style>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+const KO = {
+  head: "지금 하실 일",
+  e1: "증거를 남기세요. 사진, 문자 메시지, 통장 사본을 보관하세요.",
+  e2: "혼자 해결하려고 하지 마세요.",
+  e3: "아래 번호로 연락하세요.",
+  contact: "고용노동부 1350 (외국어 상담 가능) · 외국인종합안내센터 1345 · 긴급 119, 112",
+  foot: "이 안내문은 교육용 예시입니다. 실제 상담은 1350·1345에서 확인하십시오."
+};
+
+const SITS = [
+  { id: "wage",     em: "💰", label: "임금을 못 받았어요",              lead: "일한 만큼의 임금을 받지 못했습니다." },
+  { id: "injury",   em: "🏥", label: "일하다 다쳤어요",                  lead: "일을 하다가 다쳤습니다." },
+  { id: "contract", em: "📄", label: "계약서·근무시간·휴일이 이상해요", lead: "계약서, 근무 시간, 휴일이 이상합니다." },
+  { id: "visa",     em: "🛂", label: "여권·비자·체류가 걱정돼요",       lead: "여권, 비자, 체류 문제가 걱정됩니다." },
+  { id: "abuse",    em: "🗣️", label: "폭언·폭행·성희롱을 당했어요",     lead: "폭언, 폭행, 성희롱을 당했습니다." },
+  { id: "quit",     em: "🚪", label: "그만두고 싶어요 / 나가고 싶어요", lead: "일을 그만두고 싶습니다." }
+];
+
+const LANGS = [
+  { code:"ne", kr:"네팔어", cty:"네팔", nat:"नेपाली", tag:"ne",
+    s:{ wage:"तपाईंले काम गरेको ज्याला पाउनुभएको छैन।",
+        injury:"काम गर्दा तपाईंलाई चोट लाग्यो।",
+        contract:"तपाईंको सम्झौता, काम गर्ने समय वा बिदा ठीक छैन।",
+        visa:"तपाईंको राहदानी, भिसा वा बसाइको कुरामा चिन्ता छ।",
+        abuse:"तपाईंलाई गाली, कुटपिट वा यौन दुर्व्यवहार भयो।",
+        quit:"तपाईं काम छोड्न चाहनुहुन्छ।" },
+    head:"अहिले गर्नुपर्ने काम",
+    e1:"प्रमाण राख्नुहोस्। फोटो, सन्देश र बैंक पासबुक सुरक्षित राख्नुहोस्।",
+    e2:"एक्लै समाधान गर्न नखोज्नुहोस्।",
+    e3:"तलको नम्बरमा सम्पर्क गर्नुहोस्।",
+    contact:"1350 (कामदार सहयोग, विदेशी भाषामा पनि) · 1345 (विदेशी नागरिक सहयोग केन्द्र) · आपत्काल 119, 112",
+    foot:"यो सूचना तालिमका लागि बनाइएको नमुना हो। वास्तविक सल्लाहका लागि 1350 वा 1345 मा सम्पर्क गर्नुहोस्।" },
+
+  { code:"km", kr:"크메르어", cty:"캄보디아", nat:"ខ្មែរ", tag:"km",
+    s:{ wage:"អ្នកមិនបានទទួលប្រាក់ឈ្នួលសម្រាប់ការងារដែលបានធ្វើទេ។",
+        injury:"អ្នករងរបួសពេលកំពុងធ្វើការ។",
+        contract:"កិច្ចសន្យា ម៉ោងធ្វើការ ឬថ្ងៃសម្រាករបស់អ្នកមិនត្រឹមត្រូវ។",
+        visa:"អ្នកបារម្ភពីលិខិតឆ្លងដែន វីសា ឬការស្នាក់នៅ។",
+        abuse:"អ្នកត្រូវបានគេជេរ វាយ ឬធ្វើបាបផ្លូវភេទ។",
+        quit:"អ្នកចង់ឈប់ធ្វើការ។" },
+    head:"អ្វីដែលត្រូវធ្វើពេលនេះ",
+    e1:"រក្សាទុកភស្តុតាង។ ថតរូប រក្សាសារ និងសៀវភៅធនាគារ។",
+    e2:"កុំព្យាយាមដោះស្រាយតែម្នាក់ឯង។",
+    e3:"ទំនាក់ទំនងលេខខាងក្រោម។",
+    contact:"1350 (ជំនួយការងារ មានភាសាបរទេស) · 1345 (មជ្ឈមណ្ឌលជំនួយជនបរទេស) · បន្ទាន់ 119, 112",
+    foot:"សេចក្តីណែនាំនេះជាគំរូសម្រាប់ការបណ្តុះបណ្តាល។ សម្រាប់ការពិគ្រោះពិតប្រាកដ សូមទំនាក់ទំនង 1350 ឬ 1345។" },
+
+  { code:"vi", kr:"베트남어", cty:"베트남", nat:"Tiếng Việt", tag:"vi",
+    s:{ wage:"Bạn chưa nhận được tiền lương cho công việc đã làm.",
+        injury:"Bạn bị thương khi đang làm việc.",
+        contract:"Hợp đồng, giờ làm việc hoặc ngày nghỉ của bạn có điều không đúng.",
+        visa:"Bạn lo lắng về hộ chiếu, thị thực hoặc việc cư trú.",
+        abuse:"Bạn bị chửi mắng, bị đánh hoặc bị quấy rối tình dục.",
+        quit:"Bạn muốn nghỉ việc." },
+    head:"Bây giờ bạn nên làm gì",
+    e1:"Giữ lại bằng chứng. Chụp ảnh, giữ tin nhắn và sổ ngân hàng.",
+    e2:"Đừng tự mình giải quyết một mình.",
+    e3:"Hãy gọi đến số bên dưới.",
+    contact:"1350 (hỗ trợ việc làm, có tiếng nước ngoài) · 1345 (trung tâm hỗ trợ người nước ngoài) · khẩn cấp 119, 112",
+    foot:"Đây là tài liệu mẫu dùng cho việc giảng dạy. Muốn được tư vấn thật, hãy gọi 1350 hoặc 1345." },
+
+  { code:"id", kr:"인도네시아어", cty:"인도네시아", nat:"Bahasa Indonesia", tag:"id",
+    s:{ wage:"Anda belum menerima upah untuk pekerjaan yang sudah dilakukan.",
+        injury:"Anda terluka saat bekerja.",
+        contract:"Kontrak, jam kerja, atau hari libur Anda ada yang tidak benar.",
+        visa:"Anda khawatir tentang paspor, visa, atau izin tinggal.",
+        abuse:"Anda mendapat makian, dipukul, atau dilecehkan secara seksual.",
+        quit:"Anda ingin berhenti bekerja." },
+    head:"Yang perlu Anda lakukan sekarang",
+    e1:"Simpan bukti. Foto, pesan, dan buku tabungan bank.",
+    e2:"Jangan menyelesaikannya sendiri.",
+    e3:"Hubungi nomor di bawah ini.",
+    contact:"1350 (ketenagakerjaan, ada bahasa asing) · 1345 (pusat bantuan orang asing) · darurat 119, 112",
+    foot:"Ini contoh untuk pelatihan. Untuk konsultasi sebenarnya, hubungi 1350 atau 1345." },
+
+  { code:"my", kr:"미얀마어", cty:"미얀마", nat:"မြန်မာ", tag:"my",
+    s:{ wage:"အလုပ်လုပ်ရတဲ့ လုပ်ခ မရသေးပါ။",
+        injury:"အလုပ်လုပ်ရင်း ဒဏ်ရာရပါတယ်။",
+        contract:"စာချုပ်၊ အလုပ်ချိန်၊ အားလပ်ရက် မမှန်ပါ။",
+        visa:"ပတ်စပို့၊ ဗီဇာ၊ နေထိုင်ခွင့် စိုးရိမ်ပါတယ်။",
+        abuse:"ဆဲဆိုတာ၊ ရိုက်နှက်တာ၊ လိင်ပိုင်းဆိုင်ရာ နှောင့်ယှက်တာ ခံရပါတယ်။",
+        quit:"အလုပ်ထွက်ချင်ပါတယ်။" },
+    head:"အခု လုပ်ရမယ့်အရာ",
+    e1:"အထောက်အထား သိမ်းထားပါ။ ဓာတ်ပုံ၊ မက်ဆေ့ချ်၊ ဘဏ်စာအုပ်။",
+    e2:"တစ်ယောက်တည်း မဖြေရှင်းပါနဲ့။",
+    e3:"အောက်က နံပါတ်တွေကို ဆက်သွယ်ပါ။",
+    contact:"1350 (အလုပ်သမား အကူအညီ၊ နိုင်ငံခြားဘာသာ ရပါတယ်) · 1345 (နိုင်ငံခြားသားများ အကူအညီစင်တာ) · အရေးပေါ် 119, 112",
+    foot:"ဒီစာရွက်ဟာ သင်တန်းအတွက် နမူနာပါ။ တကယ်တိုင်ပင်ချင်ရင် 1350 ဒါမှမဟုတ် 1345 ကို ဆက်သွယ်ပါ။" },
+
+  { code:"th", kr:"태국어", cty:"태국", nat:"ไทย", tag:"th",
+    s:{ wage:"คุณยังไม่ได้รับค่าจ้างสำหรับงานที่ทำไป",
+        injury:"คุณได้รับบาดเจ็บขณะทำงาน",
+        contract:"สัญญาจ้าง เวลาทำงาน หรือวันหยุดของคุณมีสิ่งที่ไม่ถูกต้อง",
+        visa:"คุณกังวลเรื่องหนังสือเดินทาง วีซ่า หรือการพำนัก",
+        abuse:"คุณถูกด่า ถูกทำร้ายร่างกาย หรือถูกล่วงละเมิดทางเพศ",
+        quit:"คุณอยากลาออกจากงาน" },
+    head:"สิ่งที่ควรทำตอนนี้",
+    e1:"เก็บหลักฐานไว้ ถ่ายรูป เก็บข้อความ และสมุดบัญชีธนาคาร",
+    e2:"อย่าแก้ปัญหาคนเดียว",
+    e3:"โทรหาหมายเลขด้านล่าง",
+    contact:"1350 (แรงงาน มีภาษาต่างประเทศ) · 1345 (ศูนย์ช่วยเหลือชาวต่างชาติ) · ฉุกเฉิน 119, 112",
+    foot:"เอกสารนี้เป็นตัวอย่างเพื่อการอบรม หากต้องการคำปรึกษาจริง โปรดติดต่อ 1350 หรือ 1345" },
+
+  { code:"tl", kr:"필리핀어", cty:"필리핀", nat:"Filipino", tag:"tl",
+    s:{ wage:"Hindi mo pa natatanggap ang sahod para sa trabahong ginawa mo.",
+        injury:"Nasugatan ka habang nagtatrabaho.",
+        contract:"May mali sa kontrata, oras ng trabaho, o araw ng pahinga mo.",
+        visa:"Nag-aalala ka tungkol sa pasaporte, visa, o paninirahan mo.",
+        abuse:"Sinigawan ka, sinaktan, o ginawan ng sekswal na panliligalig.",
+        quit:"Gusto mong umalis sa trabaho." },
+    head:"Ano ang dapat mong gawin ngayon",
+    e1:"Itago ang ebidensya. Kumuha ng litrato, itago ang mga mensahe at passbook ng bangko.",
+    e2:"Huwag mong subukang ayusin nang mag-isa.",
+    e3:"Tumawag sa mga numero sa ibaba.",
+    contact:"1350 (tulong sa trabaho, may dayuhang wika) · 1345 (sentro ng tulong sa dayuhan) · emergency 119, 112",
+    foot:"Halimbawa lamang ito para sa pagsasanay. Para sa tunay na konsultasyon, tumawag sa 1350 o 1345." },
+
+  { code:"si", kr:"싱할라어", cty:"스리랑카", nat:"සිංහල", tag:"si",
+    s:{ wage:"ඔබ කළ වැඩට වැටුප තවම ලැබී නැත.",
+        injury:"වැඩ කරන අතරතුර ඔබට තුවාල විය.",
+        contract:"ගිවිසුම, වැඩ කරන වේලාව හෝ නිවාඩු නිවැරදි නැත.",
+        visa:"විදේශ ගමන් බලපත්‍රය, වීසා හෝ රැඳී සිටීම ගැන ඔබට කනස්සල්ලක් ඇත.",
+        abuse:"ඔබට බැණ වැදුණා, ගැහුවා හෝ ලිංගික හිරිහැර වුණා.",
+        quit:"ඔබට රැකියාවෙන් ඉවත් වීමට අවශ්‍යයි." },
+    head:"දැන් කළ යුතු දේ",
+    e1:"සාක්ෂි තබා ගන්න. ඡායාරූප, පණිවිඩ, බැංකු පොත.",
+    e2:"තනියම විසඳන්න එපා.",
+    e3:"පහත අංකවලට කතා කරන්න.",
+    contact:"1350 (රැකියා සහාය, විදේශ භාෂාව ඇත) · 1345 (විදේශිකයන් සඳහා උදව් මධ්‍යස්ථානය) · හදිසි 119, 112",
+    foot:"මෙය පුහුණුව සඳහා උදාහරණයකි. සැබෑ උපදෙස් සඳහා 1350 හෝ 1345 අමතන්න." },
+
+  { code:"uz", kr:"우즈베크어", cty:"우즈베키스탄", nat:"O'zbekcha", tag:"uz",
+    s:{ wage:"Ishlagan ishingiz uchun maosh olmadingiz.",
+        injury:"Ish paytida jarohat oldingiz.",
+        contract:"Shartnoma, ish vaqti yoki dam olish kunlari noto'g'ri.",
+        visa:"Pasport, viza yoki yashash ruxsati haqida xavotirdasiz.",
+        abuse:"Sizni haqorat qilishdi, urishdi yoki jinsiy bezorilik qilishdi.",
+        quit:"Ishdan bo'shashni xohlaysiz." },
+    head:"Hozir nima qilish kerak",
+    e1:"Dalillarni saqlang. Rasm, xabar va bank daftarchasi.",
+    e2:"Yolg'iz o'zingiz hal qilishga urinmang.",
+    e3:"Quyidagi raqamlarga qo'ng'iroq qiling.",
+    contact:"1350 (mehnat bo'yicha yordam, chet tilida) · 1345 (xorijliklarga yordam markazi) · shoshilinch 119, 112",
+    foot:"Bu o'quv mashg'uloti uchun namuna. Haqiqiy maslahat uchun 1350 yoki 1345 ga murojaat qiling." },
+
+  { code:"bn", kr:"벵골어", cty:"방글라데시", nat:"বাংলা", tag:"bn",
+    s:{ wage:"আপনি কাজের জন্য বেতন পাননি।",
+        injury:"কাজ করার সময় আপনি আহত হয়েছেন।",
+        contract:"চুক্তি, কাজের সময় বা ছুটির দিন ঠিক নেই।",
+        visa:"পাসপোর্ট, ভিসা বা বসবাস নিয়ে আপনার চিন্তা আছে।",
+        abuse:"আপনাকে গালি দেওয়া হয়েছে, মারধর করা হয়েছে বা যৌন হয়রানি করা হয়েছে।",
+        quit:"আপনি কাজ ছাড়তে চান।" },
+    head:"এখন কী করবেন",
+    e1:"প্রমাণ রাখুন। ছবি, মেসেজ আর ব্যাংকের বই সংরক্ষণ করুন।",
+    e2:"একা সমাধান করার চেষ্টা করবেন না।",
+    e3:"নিচের নম্বরে যোগাযোগ করুন।",
+    contact:"1350 (শ্রম সহায়তা, বিদেশি ভাষায়) · 1345 (বিদেশিদের সহায়তা কেন্দ্র) · জরুরি 119, 112",
+    foot:"এটি প্রশিক্ষণের জন্য একটি নমুনা। প্রকৃত পরামর্শের জন্য 1350 বা 1345-এ যোগাযোগ করুন।" },
+
+  { code:"zh", kr:"중국어", cty:"중국", nat:"中文", tag:"zh",
+    s:{ wage:"您没有拿到应得的工资。",
+        injury:"您在工作时受伤了。",
+        contract:"合同、工作时间或休息日有问题。",
+        visa:"您担心护照、签证或居留问题。",
+        abuse:"您被辱骂、殴打或性骚扰。",
+        quit:"您想辞职，想离开。" },
+    head:"现在请做这几件事",
+    e1:"留下证据。拍照，保存短信和银行存折。",
+    e2:"不要一个人解决。",
+    e3:"拨打下面的电话。",
+    contact:"1350（雇用劳动部，可用外语咨询） · 1345（外国人综合咨询中心） · 紧急 119、112",
+    foot:"本说明是培训用示例。实际咨询请拨打 1350 或 1345。" },
+
+  { code:"mn", kr:"몽골어", cty:"몽골", nat:"Монгол", tag:"mn",
+    s:{ wage:"Та хийсэн ажлынхаа цалинг аваагүй байна.",
+        injury:"Та ажиллаж байхдаа бэртсэн.",
+        contract:"Гэрээ, ажлын цаг эсвэл амралтын өдөр буруу байна.",
+        visa:"Та паспорт, виз, оршин суух зөвшөөрлийн талаар санаа зовж байна.",
+        abuse:"Таныг доромжилсон, зодсон эсвэл бэлгийн дарамт хийсэн.",
+        quit:"Та ажлаасаа гарахыг хүсэж байна." },
+    head:"Одоо юу хийх вэ",
+    e1:"Нотолгоо хадгал. Зураг, мессеж, банкны дэвтэр.",
+    e2:"Ганцаараа шийдэх гэж бүү оролд.",
+    e3:"Доорх дугаарт холбогдоорой.",
+    contact:"1350 (хөдөлмөрийн тусламж, гадаад хэлээр) · 1345 (гадаад иргэдэд туслах төв) · яаралтай 119, 112",
+    foot:"Энэ бол сургалтын жишээ материал. Бодит зөвлөгөө авах бол 1350 эсвэл 1345-д холбогдоорой." }
+];
+
+const $ = (id) => document.getElementById(id);
+let cur = { sit: null, lang: null };
+
+// ---- render pickers
+const sitGrid = $("sitGrid");
+SITS.forEach(s => {
+  const b = document.createElement("button");
+  b.type = "button";
+  b.innerHTML = '<span class="em">' + s.em + '</span><span>' + s.label + '</span>';
+  b.addEventListener("click", () => { cur.sit = s; showStep2(); });
+  sitGrid.appendChild(b);
+});
+
+const langGrid = $("langGrid");
+LANGS.forEach(l => {
+  const b = document.createElement("button");
+  b.type = "button";
+  b.innerHTML = '<span class="kr">' + l.kr + '</span>' +
+                '<span class="nat" lang="' + l.tag + '">' + l.nat + '</span>' +
+                '<span class="cty">' + l.cty + '</span>';
+  b.addEventListener("click", () => { cur.lang = l; showResult(); });
+  langGrid.appendChild(b);
+});
+
+function showStep2(){
+  $("step1").hidden = true;
+  $("step2").hidden = false;
+  $("step3").hidden = true;
+  $("resultTitle").textContent = "";
+  window.scrollTo(0,0);
+  const h = document.querySelector("#step2 h2");
+  h.textContent = "2. 어떤 언어로 보여 드릴까요?  (" + cur.sit.label + ")";
+}
+
+function guideLines(L, sit){
+  return {
+    lead: L.s[sit.id],
+    head: L.head,
+    items: [L.e1, L.e2, L.e3],
+    contact: L.contact,
+    foot: L.foot
+  };
+}
+
+function guideHTML(g, tag){
+  return '<p class="lead" lang="' + tag + '">' + g.lead + '</p>' +
+    '<p class="head" lang="' + tag + '">' + g.head + '</p>' +
+    '<ol lang="' + tag + '">' + g.items.map(t => '<li>' + t + '</li>').join("") + '</ol>' +
+    '<p class="num" lang="' + tag + '">☎</p>' +
+    '<p class="contact" lang="' + tag + '">' + g.contact + '</p>' +
+    '<p class="foot" lang="' + tag + '">' + g.foot + '</p>';
+}
+
+function koHTML(sit){
+  return '<p class="lead">' + sit.lead + '</p>' +
+    '<p class="head">' + KO.head + '</p>' +
+    '<ol><li>' + KO.e1 + '</li><li>' + KO.e2 + '</li><li>' + KO.e3 + '</li></ol>' +
+    '<p class="contact">☎ ' + KO.contact + '</p>' +
+    '<p class="foot">' + KO.foot + '</p>';
+}
+
+function showResult(){
+  const L = cur.lang, sit = cur.sit;
+  $("step1").hidden = true;
+  $("step2").hidden = true;
+  $("step3").hidden = false;
+  $("badge").innerHTML = '<span>' + sit.em + ' ' + sit.label + '</span><span class="nat" lang="' + L.tag + '">' + L.nat + ' / ' + L.kr + '</span>';
+  $("resultTitle").textContent = "";
+  const g = guideLines(L, sit);
+  const gd = $("guide");
+  gd.setAttribute("lang", L.tag);
+  gd.innerHTML = guideHTML(g, L.tag);
+  $("koGuide").innerHTML = koHTML(sit);
+  $("promptBox").hidden = true; $("promptBox").innerHTML = "";
+  document.body.classList.remove("big");
+  $("bigBtn").textContent = "글자 크게";
+  window.scrollTo(0,0);
+}
+
+// ---- actions
+function plainText(){
+  const L = cur.lang, sit = cur.sit;
+  const g = guideLines(L, sit);
+  return g.lead + "\n\n" + g.head + "\n1. " + g.items[0] + "\n2. " + g.items[1] + "\n3. " + g.items[2] +
+    "\n\n☎ " + g.contact + "\n\n" + g.foot;
+}
+
+// The app screen has no clipboard API, so: try the old copy command once,
+// and always offer the text in a box they can press and hold instead.
+function tryLegacyCopy(text){
+  const ta = document.createElement("textarea");
+  ta.value = text;
+  ta.setAttribute("readonly", "");
+  ta.style.position = "fixed"; ta.style.top = "0"; ta.style.left = "0";
+  ta.style.width = "1px"; ta.style.height = "1px"; ta.style.opacity = "0.01";
+  ta.style.fontSize = "16px";
+  document.body.appendChild(ta);
+  ta.focus(); ta.select();
+  let ok = false;
+  try { ok = document.execCommand("copy"); } catch(e) { ok = false; }
+  document.body.removeChild(ta);
+  return ok;
+}
+
+function showCopyPanel(box, title, text){
+  box.hidden = false;
+  box.innerHTML = '<p>' + title + '</p>';
+  const ta = document.createElement("textarea");
+  ta.readOnly = true;
+  ta.value = text;
+  ta.setAttribute("lang", cur.lang ? cur.lang.tag : "ko");
+  box.appendChild(ta);
+  box.scrollIntoView({block:"center", behavior:"smooth"});
+  setTimeout(() => { try { ta.focus(); ta.setSelectionRange(0, text.length); } catch(e){} }, 120);
+}
+
+$("copyBtn").addEventListener("click", () => {
+  const text = plainText();
+  if (tryLegacyCopy(text)) { toast("안내문을 복사했어요"); return; }
+  showCopyPanel($("promptBox"), "아래 글을 길게 눌러 전체 선택한 뒤 ‘복사’를 누르세요.", text);
+  toast("길게 눌러 복사해 주세요");
+});
+
+$("bigBtn").addEventListener("click", () => {
+  document.body.classList.toggle("big");
+  $("bigBtn").textContent = document.body.classList.contains("big") ? "글자 보통" : "글자 크게";
+});
+
+$("printBtn").addEventListener("click", () => {
+  let ok = false;
+  try { window.print(); ok = true; } catch(e){ ok = false; }
+  toast(ok ? "인쇄 창이 안 뜨면 ‘복사’로 글을 옮겨 붙여 넣어 주세요" : "이 화면에서는 인쇄가 안 돼요. ‘복사’를 써 주세요");
+});
+
+$("aiBtn").addEventListener("click", () => {
+  const L = cur.lang, sit = cur.sit;
+  const prompt =
+    "아래 안내문을 " + L.kr + "로, 초등학생도 알아듣는 쉬운 말로 다시 써 줘. 한국어 원문도 함께 보여 줘.\n\n" +
+    "[한국어 원문]\n" + koPlain(sit);
+  if (tryLegacyCopy(prompt)) { toast("프롬프트를 복사했어요. AI에 붙여 넣으세요"); }
+  showCopyPanel($("promptBox"), "AI에 붙여 넣을 프롬프트입니다. 길게 눌러 전체 선택한 뒤 ‘복사’를 누르세요.", prompt);
+});
+
+function koPlain(sit){
+  return sit.lead + "\n\n" + KO.head + "\n1. " + KO.e1 + "\n2. " + KO.e2 + "\n3. " + KO.e3 +
+    "\n\n☎ " + KO.contact + "\n\n" + KO.foot;
+}
+
+$("back1").addEventListener("click", () => { $("step1").hidden = false; $("step2").hidden = true; window.scrollTo(0,0); });
+$("back2").addEventListener("click", () => { $("promptBox").hidden = true; $("promptBox").innerHTML = ""; showStep2(); });
+$("back3").addEventListener("click", () => {
+  cur = { sit: null, lang: null };
+  $("step1").hidden = false; $("step2").hidden = true; $("step3").hidden = true;
+  document.querySelector("#step2 h2").textContent = "2. 어떤 언어로 보여 드릴까요?";
+  window.scrollTo(0,0);
+});
+
+let toastTimer = null;
+function toast(msg){
+  const t = $("toast");
+  t.textContent = msg;
+  t.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove("show"), 2200);
+}
+</script>
+</body>
+</html>
