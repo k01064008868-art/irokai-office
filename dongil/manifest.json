@@ -1,0 +1,65 @@
+[
+  {
+    "no": 1,
+    "dept": "디지털전자제어과",
+    "file": "1.html",
+    "url": "https://k01064008868-art.github.io/irokai-office/dongil/1.html",
+    "qr": "qr/1.png"
+  },
+  {
+    "no": 2,
+    "dept": "반도체전기전자과",
+    "file": "2.html",
+    "url": "https://k01064008868-art.github.io/irokai-office/dongil/2.html",
+    "qr": "qr/2.png"
+  },
+  {
+    "no": 3,
+    "dept": "컴퓨터미디어보안과",
+    "file": "3.html",
+    "url": "https://k01064008868-art.github.io/irokai-office/dongil/3.html",
+    "qr": "qr/3.png"
+  },
+  {
+    "no": 4,
+    "dept": "IT융합컴퓨터과",
+    "file": "4.html",
+    "url": "https://k01064008868-art.github.io/irokai-office/dongil/4.html",
+    "qr": "qr/4.png"
+  },
+  {
+    "no": 5,
+    "dept": "지형공간디자인과",
+    "file": "5.html",
+    "url": "https://k01064008868-art.github.io/irokai-office/dongil/5.html",
+    "qr": "qr/5.png"
+  },
+  {
+    "no": 6,
+    "dept": "콘텐츠창작과",
+    "file": "6.html",
+    "url": "https://k01064008868-art.github.io/irokai-office/dongil/6.html",
+    "qr": "qr/6.png"
+  },
+  {
+    "no": 7,
+    "dept": "에너지시스템과",
+    "file": "7.html",
+    "url": "https://k01064008868-art.github.io/irokai-office/dongil/7.html",
+    "qr": "qr/7.png"
+  },
+  {
+    "no": 8,
+    "dept": "자동차과",
+    "file": "8.html",
+    "url": "https://k01064008868-art.github.io/irokai-office/dongil/8.html",
+    "qr": "qr/8.png"
+  },
+  {
+    "no": 9,
+    "dept": "미래자동차과",
+    "file": "9.html",
+    "url": "https://k01064008868-art.github.io/irokai-office/dongil/9.html",
+    "qr": "qr/9.png"
+  }
+]
