@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>무상 체험단 신청 · 1페이지 홈페이지 제작 (샘플 폼)</title>
+<style>
+  :root{
+    --ink:#1F2A44; --ink-2:#4A5878; --paper:#F6F7FB; --card:#FFFFFF;
+    --accent:#2F5DE3; --accent-s:#E7EDFF; --line:#DCE2F0; --muted:#7B87A1;
+    --ok:#127A52; --warn:#9A6700;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:Pretendard,-apple-system,BlinkMacSystemFont,sans-serif;background:var(--paper);color:var(--ink);line-height:1.6;padding-bottom:calc(30px + env(safe-area-inset-bottom))}
+  .wrap{max-width:720px;margin:0 auto;padding:0 18px}
+  .top{background:var(--ink);color:#EEF2FF;padding:26px 0 22px}
+  .top .wrap{display:flex;flex-direction:column;gap:8px}
+  .badge{display:inline-block;width:max-content;font-size:12px;font-weight:700;background:var(--accent);color:#fff;border-radius:999px;padding:3px 11px;letter-spacing:.02em}
+  .top h1{font-family:Jua,sans-serif;font-size:clamp(26px,7vw,36px);line-height:1.25;letter-spacing:-.01em}
+  .top p{font-size:14.5px;color:#C9D3F2}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin-top:14px}
+  .card h2{font-size:17px;letter-spacing:-.01em;margin-bottom:10px}
+  .card p, .card li{font-size:14.5px;color:var(--ink-2)}
+  ul{list-style:none;display:grid;gap:8px}
+  ul li{display:flex;gap:9px;align-items:flex-start}
+  ul li .n{flex:0 0 22px;height:22px;border-radius:7px;background:var(--accent-s);color:var(--accent);font-size:12px;font-weight:800;display:flex;align-items:center;justify-content:center;margin-top:1px}
+  .steps{counter-reset:s}
+  .steps li{counter-increment:s}
+  .steps li::before{content:counter(s);flex:0 0 22px;height:22px;border-radius:7px;background:var(--accent-s);color:var(--accent);font-size:12px;font-weight:800;display:flex;align-items:center;justify-content:center;margin-top:1px}
+  .steps li{display:flex;gap:9px;font-size:14.5px;color:var(--ink-2)}
+  form{margin-top:14px}
+  label{display:block;font-size:13.5px;font-weight:700;color:var(--ink);margin:14px 0 6px}
+  label small{font-weight:500;color:var(--muted)}
+  input,select,textarea{width:100%;font:inherit;font-size:16px;color:var(--ink);background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:12px 13px;outline:none}
+  input:focus,select:focus,textarea:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-s)}
+  textarea{min-height:78px;resize:vertical}
+  .hint{font-size:12px;color:var(--muted);margin-top:5px}
+  .agree{display:flex;gap:9px;align-items:flex-start;margin-top:16px;font-size:13.5px;color:var(--ink-2)}
+  .agree input{width:18px;height:18px;margin-top:2px;flex:0 0 18px}
+  .actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+  button{font:inherit;font-weight:700;border-radius:12px;padding:13px 18px;border:1.5px solid transparent;cursor:pointer;font-size:15px}
+  .primary{background:var(--accent);color:#fff;box-shadow:0 8px 18px rgba(47,93,227,.25)}
+  .ghost{background:#fff;color:var(--ink);border-color:var(--line)}
+  .out{margin-top:14px;border:1.5px dashed var(--line);border-radius:12px;padding:13px;background:#FAFBFF;font-size:13.5px;color:var(--ink-2);white-space:pre-wrap;display:none}
+  .out.show{display:block}
+  .out b{color:var(--ink)}
+  .foot{font-size:12px;color:var(--muted);margin-top:16px;line-height:1.6}
+  .warnbox{margin-top:14px;background:#FFF7E0;border:1px solid #F0D48A;border-radius:12px;padding:12px 14px;font-size:13px;color:#5C4500}
+</style>
+</head>
+<body>
+  <div class="top">
+    <div class="wrap">
+      <span class="badge">무상 · 체험단 모집 (샘플)</span>
+      <h1>가게 1페이지 홈페이지,<br>무상으로 만들어 드립니다</h1>
+      <p>AI 강사 김상순 · 이로운 코리아 AI(IroKAI Lab)의 체험단 테스트</p>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="card">
+      <h2>무엇을 해 드리나요?</h2>
+      <ul>
+        <li><span class="n">1</span><span><b>1페이지 소개 홈페이지</b> — 가게 이름·주소·전화·영업시간·대표 메뉴·오시는 길·문의 버튼을 담은 모바일용 한 장 페이지</span></li>
+        <li><span class="n">2</span><span><b>공개 정보 정리</b> — 공개된 지도·메뉴 정보를 바탕으로 초안을 만들고, 대표님이 확인·수정해 주시면 반영</span></li>
+        <li><span class="n">3</span><span><b>홈페이지 링크</b> — 완성되면 열어볼 수 있는 주소와 파일을 전달</span></li>
+      </ul>
+      <p class="hint">비용: 무상 (체험단입니다. 대가·계약 조건 없음)</p>
+    </div>
+
+    <div class="card">
+      <h2>신청 방법</h2>
+      <ol class="steps">
+        <li>아래 4칸만 적어서 보내 주세요.</li>
+        <li>공개된 정보를 바탕으로 초안을 만들어 보여 드립니다.</li>
+        <li>고칠 곳을 알려 주시면 반영해 완성본을 드립니다.</li>
+      </ol>
+
+      <form id="f">
+        <label for="shop">가게 이름 <small>(필수)</small></label>
+        <input id="shop" name="shop" type="text" placeholder="예: 베이커리 호프" autocomplete="organization" required>
+
+        <label for="contact">연락받을 번호 또는 이메일 <small>(필수, 1개만)</small></label>
+        <input id="contact" name="contact" type="text" placeholder="예: 010-0000-0000 또는 메일 주소" autocomplete="tel" required>
+
+        <label for="area">지역과 업종 <small>(필수)</small></label>
+        <input id="area" name="area" type="text" placeholder="예: 부천시 오정구 / 미용실" required>
+
+        <label for="want">원하는 한 가지 <small>(선택)</small></label>
+        <textarea id="want" name="want" placeholder="예: 예약 문의 버튼이 잘 보였으면 좋겠어요"></textarea>
+
+        <label class="agree"><input id="agree" type="checkbox"> <span>위 내용은 무상 체험단 신청을 위해서만 사용하는 데 동의합니다. (최소 항목만 받습니다)</span></label>
+
+        <div class="actions">
+          <button class="primary" type="submit">신청 내용 확인하기</button>
+          <button class="ghost" type="button" id="copy">내용 복사</button>
+        </div>
+      </form>
+      <div class="out" id="out"></div>
+      <div class="warnbox">이 화면은 <b>샘플 폼</b>입니다. 지금은 실제 접수가 어디로도 전송되지 않으며, 작성한 내용은 이 화면에서만 확인·복사됩니다.</div>
+    </div>
+
+    <p class="foot">이로운 코리아 AI · 김상순 AI 강사 | 체험단 신청 폼 예시 — 2026-12-16 제작 · 개인정보는 가게 이름·연락처 1개·지역/업종만 받습니다.</p>
+  </div>
+
+<script>
+(function(){
+  var f = document.getElementById('f');
+  var out = document.getElementById('out');
+  function build(){
+    var shop = document.getElementById('shop').value.trim();
+    var contact = document.getElementById('contact').value.trim();
+    var area = document.getElementById('area').value.trim();
+    var want = document.getElementById('want').value.trim();
+    var ok = document.getElementById('agree').checked;
+    if(!shop || !contact || !area){ return {err:'가게 이름, 연락처, 지역과 업종은 꼭 적어 주세요.'}; }
+    if(!ok){ return {err:'사용 동의에 체크해 주세요.'}; }
+    var t = "[무상 홈페이지 체험단 신청]\n· 가게 이름: " + shop + "\n· 연락처: " + contact + "\n· 지역/업종: " + area + (want ? "\n· 원하는 것: " + want : "");
+    return {text:t};
+  }
+  f.addEventListener('submit', function(e){
+    e.preventDefault();
+    var r = build();
+    out.classList.add('show');
+    out.textContent = r.err ? r.err : r.text + "\n\n(위 내용을 복사해 담당에게 보내 주세요.)";
+  });
+  document.getElementById('copy').addEventListener('click', function(){
+    var r = build();
+    out.classList.add('show');
+    if(r.err){ out.textContent = r.err; return; }
+    out.textContent = r.text + "\n\n(복사했습니다. 담당에게 보내 주세요.)";
+    if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(r.text).catch(function(){}); }
+  });
+})();
+</script>
+</body>
+</html>

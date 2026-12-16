@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>베이커리 호프 · 부천 중동 빵집 (샘플 홈페이지)</title>
+<style>
+  :root{
+    --cream:#FBF4E6; --paper:#FFFDF8; --crust:#7A4A21; --crust-d:#4A2C14;
+    --butter:#F2C14E; --butter-l:#FBE7B2; --espresso:#2E2118; --muted:#8A7766;
+    --line:rgba(122,74,33,.16);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{background:var(--cream)}
+  body{
+    font-family:Pretendard,-apple-system,BlinkMacSystemFont,sans-serif;
+    color:var(--espresso); background:var(--cream);
+    line-height:1.65; -webkit-font-smoothing:antialiased;
+    padding-bottom:calc(28px + env(safe-area-inset-bottom));
+  }
+  .wrap{max-width:960px;margin:0 auto;padding:0 20px}
+  .display{font-family:Hahmlet,serif}
+
+  /* top ribbon */
+  .ribbon{background:var(--crust-d);color:#F7E8CF;font-size:12px;letter-spacing:.02em;text-align:center;padding:8px 12px}
+
+  /* hero */
+  header.hero{position:relative;overflow:hidden;padding:36px 0 28px}
+  header.hero::before{content:"";position:absolute;inset:0;background:
+     radial-gradient(520px 260px at 85% 0%, rgba(242,193,78,.30), transparent 70%),
+     radial-gradient(420px 240px at 0% 100%, rgba(122,74,33,.10), transparent 70%);pointer-events:none}
+  .hero-grid{position:relative;display:grid;grid-template-columns:1fr;gap:22px}
+  @media(min-width:760px){.hero-grid{grid-template-columns:1.15fr .85fr;align-items:center}}
+  .kicker{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;color:var(--crust);
+    background:var(--butter-l);border:1px solid rgba(122,74,33,.25);border-radius:999px;padding:4px 12px;margin-bottom:14px}
+  h1{font-family:Hahmlet,serif;font-size:clamp(42px,11vw,68px);line-height:1.08;letter-spacing:-.02em;color:var(--crust-d)}
+  .latin{display:block;font-family:Bodoni Moda,Georgia,serif;font-size:14px;letter-spacing:.28em;color:var(--crust);margin-top:8px}
+  .tagline{margin-top:16px;font-size:17px;color:#5B4632;font-weight:500}
+  .cta-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:14px;padding:13px 18px;
+    font-weight:700;font-size:15px;text-decoration:none;border:1.5px solid transparent}
+  .btn-primary{background:var(--crust);color:#FFF8EC;box-shadow:0 8px 18px rgba(122,74,33,.25)}
+  .btn-ghost{background:var(--paper);color:var(--crust-d);border-color:var(--line)}
+  .art{position:relative;border-radius:26px;background:var(--paper);border:1px solid var(--line);
+    padding:16px;box-shadow:0 14px 30px rgba(74,44,20,.08)}
+  .art svg{display:block;width:100%;height:auto}
+  .art figcaption{font-size:11.5px;color:var(--muted);margin-top:8px;text-align:center}
+
+  /* info strip */
+  .strip{display:grid;grid-template-columns:repeat(3,1fr);gap:0;background:var(--crust-d);color:#F7E8CF;border-radius:18px;overflow:hidden;margin:6px 0 34px}
+  .strip > div{padding:14px 12px;text-align:center;border-right:1px solid rgba(247,232,207,.14)}
+  .strip > div:last-child{border-right:0}
+  .strip small{display:block;font-size:11px;letter-spacing:.08em;opacity:.7;margin-bottom:3px}
+  .strip b{font-size:14px;font-weight:700;word-break:keep-all}
+
+  section{padding:6px 0 34px}
+  .sec-head{display:flex;align-items:baseline;gap:10px;margin-bottom:16px}
+  .sec-head h2{font-family:Hahmlet,serif;font-size:26px;color:var(--crust-d);letter-spacing:-.01em}
+  .sec-head span{font-size:12px;color:var(--muted)}
+
+  .menu{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  @media(min-width:700px){.menu{grid-template-columns:repeat(4,minmax(0,1fr))}}
+  .item{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:14px 14px 12px;min-width:0}
+  .item .dot{width:30px;height:30px;border-radius:10px;background:var(--butter-l);display:flex;align-items:center;justify-content:center;font-size:16px;margin-bottom:10px}
+  .item b{display:block;font-size:15px;font-weight:700;color:var(--crust-d);line-height:1.35}
+  .item .price{margin-top:4px;font-size:14px;color:var(--crust);font-weight:600;font-variant-numeric:tabular-nums}
+
+  .visit{display:grid;grid-template-columns:1fr;gap:14px}
+  @media(min-width:760px){.visit{grid-template-columns:1.1fr .9fr}}
+  .card{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:20px}
+  .card h3{font-size:13px;letter-spacing:.06em;color:var(--muted);font-weight:700;margin-bottom:10px}
+  .card p{font-size:15.5px}
+  .facts{list-style:none;display:grid;gap:9px;margin-top:6px}
+  .facts li{display:flex;gap:10px;align-items:flex-start;font-size:15px}
+  .facts li .ic{flex:0 0 20px;text-align:center;line-height:1.5}
+  .facts a{color:var(--crust);font-weight:700;text-decoration:none;border-bottom:1px dashed rgba(122,74,33,.45)}
+  .note{font-size:12px;color:var(--muted);margin-top:10px}
+
+  .review{background:linear-gradient(180deg,#FFF8E8,#FDF0D2);border:1px solid rgba(122,74,33,.18);border-radius:20px;padding:22px}
+  .review q{display:block;font-family:Hahmlet,serif;font-size:20px;line-height:1.55;color:var(--crust-d);quotes:"“" "”"}
+  .review cite{display:block;margin-top:10px;font-style:normal;font-size:12px;color:var(--muted)}
+
+  footer{margin-top:10px;border-top:1px solid var(--line);padding:22px 0 8px;font-size:12px;color:var(--muted)}
+  .disclaim{margin-top:10px;background:#FFF3D6;border:1px dashed rgba(122,74,33,.4);border-radius:12px;padding:12px 14px;color:#5B4632;font-size:12.5px;line-height:1.6}
+</style>
+</head>
+<body>
+
+<div class="ribbon">부천시 부천맛집 · 미라클타워 1층 · 2026년 12월 공개 정보 기준</div>
+
+<header class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="kicker">🥖 부천 중동 · 베이커리 카페</span>
+      <h1>베이커리<br>호프<span class="latin">BAKERY HOF</span></h1>
+      <p class="tagline">매일 아침 굽는 빵과 샌드위치·샐러드.<br>석천로177번길, 미라클타워 1층의 동네 빵집.</p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="tel:0323212334">📞 032-321-2334 전화하기</a>
+        <a class="btn btn-ghost" href="https://www.instagram.com/bakery.hof">📷 인스타그램 보기</a>
+      </div>
+    </div>
+    <figure class="art" aria-label="빵 일러스트 대표 이미지">
+      <svg viewBox="0 0 520 340" role="img" aria-label="바게트와 크루아상, 소금빵 일러스트">
+        <defs>
+          <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#FBE7B2"/><stop offset="1" stop-color="#F3D08A"/>
+          </linearGradient>
+          <linearGradient id="crust" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#C98B4B"/><stop offset="1" stop-color="#8A5427"/>
+          </linearGradient>
+        </defs>
+        <rect width="520" height="340" rx="22" fill="url(#bg)"/>
+        <circle cx="430" cy="70" r="52" fill="#FFF6DC" opacity=".7"/>
+        <ellipse cx="260" cy="292" rx="200" ry="22" fill="#7A4A21" opacity=".13"/>
+        <!-- baguette -->
+        <g transform="rotate(-18 220 160)">
+          <rect x="60" y="120" width="330" height="76" rx="38" fill="url(#crust)"/>
+          <path d="M120 132 l28 46 M185 132 l28 46 M250 132 l28 46 M315 132 l28 46" stroke="#F1D29A" stroke-width="9" stroke-linecap="round" opacity=".85"/>
+        </g>
+        <!-- croissant -->
+        <g transform="translate(320 205)">
+          <path d="M-78 20 C-70 -36, -20 -52, 0 -14 C20 -52, 70 -36, 78 20 C50 44, 26 26, 0 34 C-26 26, -50 44, -78 20 Z" fill="#D99A54"/>
+          <path d="M-34 -20 C-26 4, -24 20, -18 30 M0 -18 C-2 6, 0 24, 0 34 M34 -20 C26 4, 24 20, 18 30" stroke="#A96A2E" stroke-width="5" fill="none" stroke-linecap="round"/>
+        </g>
+        <!-- salt bread -->
+        <g transform="translate(130 255)">
+          <ellipse cx="0" cy="0" rx="48" ry="26" fill="#F0BE6B"/>
+          <ellipse cx="0" cy="-6" rx="40" ry="19" fill="#F8D694"/>
+          <circle cx="-14" cy="-10" r="3.2" fill="#FFFDF5"/><circle cx="8" cy="-14" r="3.2" fill="#FFFDF5"/><circle cx="20" cy="-4" r="3.2" fill="#FFFDF5"/><circle cx="-4" cy="-2" r="3.2" fill="#FFFDF5"/>
+        </g>
+        <!-- steam -->
+        <path d="M230 82 q10 -16 0 -30 M262 78 q10 -18 0 -34" stroke="#FFFDF5" stroke-width="6" stroke-linecap="round" fill="none" opacity=".8"/>
+      </svg>
+      <figcaption>대표 이미지: 샘플 일러스트입니다 · 실제 매장 사진이 아닙니다</figcaption>
+    </figure>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="strip">
+    <div><small>영업시간</small><b>매일 10:00 ~ 19:30</b></div>
+    <div><small>전화</small><b>032-321-2334</b></div>
+    <div><small>주소</small><b>부천 원미구 석천로177번길 39</b></div>
+  </div>
+
+  <section>
+    <div class="sec-head"><h2>오늘의 빵</h2><span>공개 메뉴판 기준 대표 메뉴 · 가격은 변동될 수 있어요</span></div>
+    <div class="menu">
+      <div class="item"><div class="dot">🥖</div><b>마늘바게트</b><div class="price">7,500원</div></div>
+      <div class="item"><div class="dot">🍅</div><b>바질 토마토</b><div class="price">6,800원</div></div>
+      <div class="item"><div class="dot">🥯</div><b>어니언 베이글</b><div class="price">6,600원</div></div>
+      <div class="item"><div class="dot">🥒</div><b>오이바게트</b><div class="price">6,500원</div></div>
+      <div class="item"><div class="dot">🍥</div><b>모카크림롤</b><div class="price">5,800원</div></div>
+      <div class="item"><div class="dot">🍓</div><b>산딸기바게트</b><div class="price">5,200원</div></div>
+      <div class="item"><div class="dot">🧂</div><b>소금빵</b><div class="price">2,800원</div></div>
+      <div class="item"><div class="dot">🥐</div><b>크로와상</b><div class="price">3,600원</div></div>
+    </div>
+    <p class="note">그 외 단팥빵(2,600원), 에그타르트(3,800원), 크로와상(3,600원), 몽블랑(6,500원) 등이 있어요.</p>
+  </section>
+
+  <section>
+    <div class="sec-head"><h2>가게와 오시는 길</h2></div>
+    <div class="visit">
+      <div class="card">
+        <h3>BAKERY HOF · 베이커리 호프</h3>
+        <p>넓고 따뜻한 공간에서 빵과 샌드위치·샐러드 브런치를 즐길 수 있는 베이커리 카페입니다.</p>
+        <ul class="facts">
+          <li><span class="ic">📍</span><span>경기도 부천시 원미구 석천로177번길 39<br>미라클타워 1층 101·102·103·106호 (중동)</span></li>
+          <li><span class="ic">🕒</span><span>매일 10:00 ~ 19:30</span></li>
+          <li><span class="ic">📞</span><span><a href="tel:0323212334">032-321-2334</a></span></li>
+          <li><span class="ic">📷</span><span><a href="https://www.instagram.com/bakery.hof">인스타그램 @bakery.hof</a></span></li>
+          <li><span class="ic">🪑</span><span>31석 · 포장 가능</span></li>
+        </ul>
+        <p class="note">출처: 부천시청 「부천맛집」, 공개 지도·메뉴 정보(2026-12-16 확인).</p>
+      </div>
+      <div class="review">
+        <h3>한 줄 안내</h3>
+        <q>동네에서 오래 자리 잡은 빵집. 매일 아침 구운 빵과 브런치를 편하게 즐기러 오세요.</q>
+        <cite>— 베이커리 호프 소개 (샘플 문구)</cite>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="tel:0323212334">전화 문의</a>
+          <a class="btn btn-ghost" href="https://www.instagram.com/bakery.hof">오늘 빵 보기</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>베이커리 호프 · BAKERY HOF | 경기도 부천시 원미구 석천로177번길 39 미라클타워 1층 101·102·103·106호</p>
+    <div class="disclaim">
+      ⚠️ 이 페이지는 2026-12-16에 AI로 만든 <b>제안용 샘플 홈페이지</b>입니다. 상호·주소·전화·영업시간·메뉴는 공개된 정보를 바탕으로 했으며, 실제 매장의 공식 페이지가 아닙니다. 이미지는 샘플 일러스트입니다. 정식 공개 전 대표님의 확인과 수정이 필요합니다.
+    </div>
+  </footer>
+</div>
+</body>
+</html>
