@@ -1963,6 +1963,7 @@ function labTeardown() {
   labCtx = null;
 }
 
+if (location.hash === "#lab") { setTimeout(function () { openRoom("lab"); }, 500); }
 setPetPose("s3", 1);
 setTimeout(() => petSay("상순 님 오피스 출근 완료! 💻", 2600), 400);
 scheduleNextAuto();
