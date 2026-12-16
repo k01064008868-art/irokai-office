@@ -362,6 +362,9 @@ main{display:flex;flex-direction:column;margin:auto 0;min-height:0}
   font-size:10.5px;font-weight:800;letter-spacing:.14em;color:#A57C46;white-space:nowrap}
 
 /* 직원 · 책상 */
+.emp .carry{display:none;position:absolute;right:2%;top:48%;width:38%;height:21%;background:#FFFDF8;
+  border:1px solid #DCC7B2;border-radius:2px;transform:rotate(-12deg);box-shadow:0 2px 4px rgba(90,60,45,.18)}
+.emp.carry .carry{display:block}
 .lab-stage{position:absolute;inset:0}
 .emp{position:absolute;width:0;height:0;z-index:20;will-change:left,top}
 .emp-b{position:absolute;left:0;bottom:0;transform:translateX(-50%);height:var(--h,70px);width:calc(var(--h,70px)*.72);
@@ -1462,13 +1465,13 @@ function labBuildRoom() {
   labCtx.people = [];
 
   var W = room.clientWidth || 720;
-  var cols = W >= 860 ? 5 : W >= 640 ? 4 : W >= 420 ? 3 : 2;
+  var cols = W >= 820 ? 5 : W >= 600 ? 4 : W >= 280 ? 3 : 2;
   var plan = labSeatPlan();
   var total = plan.total;
   var rows = Math.ceil(total / cols);
   var cellW = (W * 0.84) / cols;
   var H = Math.max(46, Math.min(cellW * 0.74, 104));
-  var roomH = Math.round(112 + rows * (H * 1.52));
+  var roomH = Math.round((W < 460 ? 96 : 112) + rows * (H * (W < 460 ? 1.34 : 1.52)));
   room.style.height = roomH + "px";
 
   var xOf = function (col) { return cols === 1 ? 50 : (12 + col * (76 / (cols - 1))); };
@@ -1529,7 +1532,7 @@ function labBuildRoom() {
     p.el.className = "emp";
     p.el.style.cssText = "left:" + x + "%;top:" + y + "%;--h:" + (H * (item.emp.h || 1)) + "px;z-index:" + (20 + row * 6) + ";--accent:" + accent + ";";
     p.el.innerHTML = '<div class="emp-b">' + labCharSVG(p.emp, p.emp.id === "jinny" ? labCtx.outfit : null) +
-      '<div class="emp-bubble"></div></div>';
+      '<span class="carry"></span><div class="emp-bubble"></div></div>';
     stage.appendChild(p.el);
     p.bubble = p.el.querySelector(".emp-bubble");
 
@@ -1650,7 +1653,9 @@ function labAddReport(p) {
     if (who && who.state === "검증중") {
       labSetState(who, "승인 대기");
       labBubble(who, "대표님 승인 기다리는 중이에요", 2400);
+      who.el.classList.add("carry");
       labWalkTo(who, LAB_TRAY.out.x, LAB_TRAY.out.y, function () {
+        who.el.classList.remove("carry");
         who.holdT = setTimeout(function () { labWalkTo(who, who.homeX, who.homeY); }, 600);
       });
     }
@@ -1761,7 +1766,9 @@ function labStep(p, manual) {
     }
     labAddReport(p);
     labBubble(p, "보고서 올렸어요 → 보고함 📥", 2600);
+    p.el.classList.add("carry");
     labWalkTo(p, LAB_TRAY.in.x, LAB_TRAY.in.y, function () {
+      p.el.classList.remove("carry");
       p.holdT = setTimeout(function () { labWalkTo(p, p.homeX, p.homeY); }, 600);
     });
   } else if (next === "대기") {
