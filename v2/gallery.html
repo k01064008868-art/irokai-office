@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>캐릭터 갤러리</title>
+<style>
+:root{--cream:#FBF7F0;--rose:#D97B8F;--gold:#B88954;--ink:#362D2A;--line:#E8DDD3}
+body{margin:0;background:linear-gradient(180deg,#FBF7F0,#EFE4D6);font-family:-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;color:var(--ink)}
+h1{font-size:18px;margin:20px 24px 4px}
+p.note{margin:0 24px 16px;font-size:12px;color:#6A5B55}
+.grid{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;padding:0 24px 24px}
+.card{background:#FFFDFB;border:1px solid var(--line);border-radius:16px;padding:10px;text-align:center}
+.card svg{width:100%;height:auto;display:block}
+.card b{display:block;font-size:12.5px;margin-top:6px}
+.card small{font-size:10.5px;color:#8C7C74}
+.walk{animation:lg .5s infinite alternate ease-in-out}
+@keyframes lg{from{transform:rotate(-14deg)}to{transform:rotate(14deg)}}
+</style></head>
+<body>
+<h1>직원 캐릭터 확인용 (임시)</h1>
+<p class="note">실제 크기와 큰 크기를 함께 봅니다. 좌: 200px · 우: 88px</p>
+<div class="grid" id="g1"></div>
+<div class="grid" id="g2"></div>
+<div style="display:flex;gap:16px;padding:0 24px 40px;align-items:flex-end" id="g3"></div>
+<script>
+/* ══════════════════════════════════════════════════════════════
+   IroKAI AI 작업실 · 직원 엔진
+   ─ 직원을 늘리려면 아래 STAFF 배열에 { } 한 덩어리만 추가하면
+     좌석(최소 10석)이 자동으로 배치되고 방도 함께 넓어집니다.
+     seat 번호를 비우면 빈 자리를 순서대로 찾아 앉습니다.
+   ─ 성별·외형·복장은 각 항목의 값만 고치면 바로 바뀝니다.
+   ══════════════════════════════════════════════════════════════ */
+
+var LAB_MIN_SEATS = 10;
+var LAB_STATES = ["대기", "작업중", "검증중"];
+var LAB_STATE_KEY = "irokai_staff_state_v1";
+var LAB_OUTFIT_KEY = "irokai_jinny_outfit_v1";
+
+var TOOL_GLYPH = {
+  claude: '<g stroke="currentColor" stroke-width="2.4" stroke-linecap="round" fill="none">' +
+    '<path d="M12 3.2v6.2M12 14.6v6.2M3.2 12h6.2M14.6 12h6.2M5.8 5.8l4.4 4.4M13.8 13.8l4.4 4.4M18.2 5.8l-4.4 4.4M10.2 13.8l-4.4 4.4"/></g>',
+  codex: '<path d="M12 2.6 20.2 7.3v9.4L12 21.4 3.8 16.7V7.3z" fill="none" stroke="currentColor" stroke-width="2"/>' +
+    '<path d="M9.4 9.6 7 12l2.4 2.4M14.6 9.6 17 12l-2.4 2.4" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>',
+  gemini: '<path d="M12 2.4c.8 4.9 3.6 7.7 8.5 8.5-4.9.8-7.7 3.6-8.5 8.5-.8-4.9-3.6-7.7-8.5-8.5 4.9-.8 7.7-3.6 8.5-8.5z" fill="currentColor"/>',
+  antigravity: '<circle cx="12" cy="12" r="3.6" fill="currentColor"/>' +
+    '<ellipse cx="12" cy="12" rx="9.2" ry="4.3" fill="none" stroke="currentColor" stroke-width="1.8" transform="rotate(-28 12 12)"/>' +
+    '<circle cx="19.2" cy="8.2" r="1.6" fill="currentColor"/>',
+  genspark: '<path d="M13.6 2.2 5.6 13.4h5.1l-1.5 8.4 8.2-11.6h-5.2z" fill="currentColor"/>',
+  muse: '<path d="M17.2 3.4 9 5.6v9.7a3.1 3.1 0 1 0 2.2 2.9V7.4l6-1.6z" fill="currentColor"/>',
+  tools: '<path d="M11.2 3.4c1.6 0 2.9 1.3 2.9 2.9 0 .5-.1 1-.4 1.4l2.2 2.2c.4-.3.9-.4 1.4-.4 1.6 0 2.9 1.3 2.9 2.9s-1.3 2.9-2.9 2.9-2.9-1.3-2.9-2.9c0-.5.1-1 .4-1.4l-2.2-2.2c-.4.3-.9.4-1.4.4-1.6 0-2.9-1.3-2.9-2.9S9.6 3.4 11.2 3.4z" fill="currentColor" opacity=".85"/>' +
+    '<path d="M8.4 13.2 3.6 18a2.3 2.3 0 0 0 3.2 3.2l4.8-4.8z" fill="currentColor"/>',
+  jinny: '<path d="M12 3.1 14 8l5.3.5-4 3.5 1.2 5.2L12 14.4l-4.5 2.8 1.2-5.2-4-3.5L10 8z" fill="currentColor"/>',
+  jin: '<rect x="5" y="4.6" width="14" height="16" rx="2.6" fill="none" stroke="currentColor" stroke-width="1.8"/>' +
+    '<rect x="9.2" y="3" width="5.6" height="3.6" rx="1.4" fill="currentColor"/>' +
+    '<path d="M8.6 10.4h6.8M8.6 14h4.6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>'
+};
+
+function toolIcon(id, size) {
+  var s = size || 16;
+  return '<svg class="tglyph" width="' + s + '" height="' + s + '" viewBox="0 0 24 24" aria-hidden="true">' +
+    (TOOL_GLYPH[id] || TOOL_GLYPH.tools) + '</svg>';
+}
+
+/* ── 직원 명부 ─────────────────────────────────────────────────
+   name 이름 · role 하는 일 · tool 모니터 심벌 · kind human|cat
+   gender f|m · outfit suit|hoodie|shirt|blouse|apron
+   hair bob|short|pony|bun|long · acc glasses|headset|cap|phones|null
+   state 처음 상태 · workLabel 작업중일 때 다른 말 · say 말풍선 · props 책상 소품
+   h 키(0.92~1.08) · seat 자리번호(비우면 자동)
+   ─────────────────────────────────────────────────────────── */
+var STAFF = [
+  {
+    id: "claude", name: "클로드", role: "구현 · 제작", tool: "claude", kind: "human",
+    gender: "f", accent: "#C96F5F", outfit: "suit", hair: "long", acc: null, state: "작업중", h: 1.02, props: ["coffee"],
+    look: { skin: "#FBE0D2", hair: "#4A342C", hair2: "#3A2822", shirt: "#F1DFD3", shirt2: "#E2CBBC", pants: "#6E5A50", shoe: "#463831", skirt: false },
+    say: ["원고 다 됐어요, 한 번만 읽어 봐 주세요.", "코드 정리해서 올려 뒀어요.", "이 부분은 이렇게 고치면 더 깔끔해요."],
+    walkSay: ["복사기 다녀올게요 🖨️", "파일 하나만 뽑고 올게요."]
+  },
+  {
+    id: "codex", name: "코덱스", role: "검증 · 반론", tool: "codex", kind: "human",
+    gender: "m", accent: "#5B6B8C", outfit: "shirt", hair: "short", acc: "glasses", state: "검증중", h: 1.05, props: ["doc"],
+    look: { skin: "#F7DCCB", hair: "#33292B", hair2: "#241D1F", shirt: "#6C7C9C", shirt2: "#5B6B8C", pants: "#4E5568", shoe: "#3A3640", skirt: false },
+    say: ["이 논리, 하나 빠진 게 있어요. 다시 볼게요.", "출처 확인했어요. 두 군데는 근거가 약해요.", "반대 입장에서 한 번 더 따져 봤어요."],
+    walkSay: ["검증 자료 가지고 올게요 📂", "회의실에서 짚고 올게요."]
+  },
+  {
+    id: "gemini", name: "제미나이", role: "조사 · 자료", tool: "gemini", kind: "human",
+    gender: "f", accent: "#8A86C4", outfit: "blouse", hair: "pony", acc: null, state: "작업중", h: 0.98, props: ["books"],
+    look: { skin: "#FCE3D4", hair: "#5A4038", hair2: "#452F29", shirt: "#A9A4D6", shirt2: "#928DC6", pants: "#6A6486", shoe: "#4A4560", skirt: false },
+    say: ["최신 자료 열두 건 찾아서 정리했어요.", "이 주제, 요즘 이렇게 흘러가고 있어요.", "비교표로 묶어 뒀어요. 보실래요?"],
+    walkSay: ["자료 서가 들렀다 올게요 📚", "잠깐 조사하고 올게요."]
+  },
+  {
+    id: "antigravity", name: "안티그래비티", role: "빌드 · 배포", tool: "antigravity", kind: "human",
+    gender: "m", accent: "#6E9899", outfit: "hoodie", hair: "short", acc: "cap", state: "대기", h: 1.06, props: ["laptop"],
+    look: { skin: "#F6DAC8", hair: "#3F3430", hair2: "#2E2624", shirt: "#7FA6A7", shirt2: "#6E9899", pants: "#4E5B5C", shoe: "#3B4444", skirt: false },
+    say: ["빌드 통과했어요. 배포 버튼만 남았어요.", "새 버전 올려 뒀어요. 확인해 보세요.", "여기서만 오류가 나요. 다시 돌려 볼게요."],
+    walkSay: ["서버 상태 보고 올게요 🖥️", "배포 로그 확인하고 올게요."]
+  },
+  {
+    id: "genspark", name: "젠스파크", role: "아이디어 발상 · 기획", tool: "genspark", kind: "human",
+    gender: "f", accent: "#B88954", outfit: "shirt", hair: "pony", acc: null, state: "작업중", h: 0.96, props: ["postit", "bulb"],
+    workLabel: "아이디어 회전 중",
+    look: { skin: "#FBE1CF", hair: "#463129", hair2: "#33231C", shirt: "#CBA173", shirt2: "#B88954", pants: "#6B5644", shoe: "#443226", skirt: false },
+    say: ["아이디어 스무 개 돌려 봤어요. 세 개만 남겨요.", "이 각도로 가면 어떨까요? 한 번 던져 봤어요.", "포스트잇으로 붙여 뒀어요. 골라 주세요."],
+    walkSay: ["화이트보드 좀 채우고 올게요 ✏️", "회의실에서 아이디어 돌리고 올게요."]
+  },
+  {
+    id: "muse", name: "뮤즈", role: "아이디어 발상 · 음악·영상", tool: "muse", kind: "human",
+    gender: "m", accent: "#D97B8F", outfit: "hoodie", hair: "long", acc: "phones", state: "작업중", h: 1.0, props: ["sketch"],
+    workLabel: "아이디어 회전 중",
+    look: { skin: "#FCE2D6", hair: "#4A2F33", hair2: "#392326", shirt: "#D99CA9", shirt2: "#C98594", pants: "#6D5560", shoe: "#4C3540", skirt: false },
+    say: ["이번엔 이 훅으로 가 볼까요? 열 개 중 세 번째요.", "아이디어 쪽지 붙여 뒀어요. 훑어봐 주세요.", "영상 30초 컷이면 이 흐름이 제일 좋아요."],
+    walkSay: ["스튜디오 음향 확인하고 올게요 🎧", "커피 한 잔 하고 올게요 ☕"]
+  },
+  {
+    id: "toolee", name: "툴이", role: "이미지 · 문서 변환", tool: "tools", kind: "cat",
+    gender: "m", accent: "#9C8B74", state: "대기", h: 0.86, props: ["stack"],
+    look: { fur: "#E9D7C3", fur2: "#D8C1A8", ear: "#EFB3B8", collar: "#C96F5F" },
+    say: ["냐옹. 이미지 12장 다 바꿔 놨어요.", "PDF·PPTX 둘 다 뽑아 뒀어요.", "용량 줄여서 다시 만들어 뒀어요."],
+    walkSay: ["복사기 앞에 다녀올게요 🐾", "스캔하고 올게요."]
+  },
+  {
+    id: "jinny", name: "지니", role: "비서 · 총괄", tool: "jinny", kind: "human",
+    gender: "m", accent: "#D97B8F", outfit: "suit", hair: "short", acc: "headset", state: "작업중", h: 1.03, props: ["coffee"],
+    look: { skin: "#FDE1D6", hair: "#7B5A62", hair2: "#63454C", shirt: "#EE9CB0", shirt2: "#DD8AA0", pants: "#54434C", shoe: "#3A2E34", skirt: false },
+    casual: { outfit: "hoodie", shirt: "#F2A7B9", shirt2: "#E293A6", pants: "#EFDCE2", hair: "#7B5A62", hair2: "#63454C" },
+    say: ["상순 님, 오늘 마감 세 개 챙겼어요.", "이 건은 3일 전에 미리 말씀드릴게요.", "제가 확인해서 다시 보고드릴게요."],
+    walkSay: ["일정표 확인하러 다녀올게요 🗂️", "회의실 정리하고 올게요."]
+  },
+  {
+    id: "jin", name: "진 팀장", role: "파트너 · 기획 지시", tool: "jin", kind: "human",
+    gender: "f", accent: "#7A5F6B", outfit: "suit", hair: "bob", acc: null, state: "작업중", h: 1.0, props: ["doc"],
+    look: { skin: "#F6DBCA", hair: "#33262B", hair2: "#241A1E", shirt: "#6B5560", shirt2: "#57434D", pants: "#463741", shoe: "#2F2529", skirt: true },
+    say: ["이번 건은 지시서부터 다시 잡을게요.", "진행 상황 표로 정리해서 올릴게요.", "결재만 해 주시면 바로 돌리겠습니다."],
+    walkSay: ["회의실에서 잠깐 정리하고 올게요.", "자료 확인하고 올게요."]
+  }
+];
+
+/* ── 캐릭터 SVG ─────────────────────────────────────────────── */
+
+function labCharSVG(e, outfitOverride) {
+  if (e.kind === "cat") return labCatSVG(e);
+  var L = e.look;
+  var outfit = outfitOverride || L.outfit || e.outfit || "shirt";
+  var casual = e.casual && outfitOverride === "casual";
+  if (casual) L = Object.assign({}, L, e.casual);
+  outfit = (e.casual && outfitOverride === "casual") ? e.casual.outfit : outfit;
+  if (e.casual && outfitOverride === "casual") outfit = e.casual.outfit;
+
+  var skin = L.skin, hair = L.hair, hair2 = L.hair2 || hair;
+  var shirt = L.shirt, shirt2 = L.shirt2 || L.shirt, pants = L.pants, shoe = L.shoe;
+  var female = e.gender === "f";
+  var bw = female ? 44 : 50;              // 어깨 폭
+  var tx = 60 - bw / 2, tby = 74, tbh = 52;
+  var skirt = !!L.skirt && female;
+
+  var hairBack = labHair(hair, hair2, e.hair, true);
+  var hairFront = labHair(hair, hair2, e.hair, false);
+  var outfitBody = labOutfit(outfit, tx, bw, tby, tbh, shirt, shirt2, skin, e.accent, female);
+
+  return '<svg viewBox="0 0 120 170" xmlns="http://www.w3.org/2000/svg">' +
+    hairBack +
+    /* 다리 */
+    (skirt
+      ? '<g class="leg leg-l"><rect x="46" y="104" width="11" height="42" rx="5" fill="' + skin + '"/><rect x="44" y="142" width="15" height="12" rx="5" fill="' + shoe + '"/></g>' +
+        '<g class="leg leg-r"><rect x="63" y="104" width="11" height="42" rx="5" fill="' + skin + '"/><rect x="62" y="142" width="15" height="12" rx="5" fill="' + shoe + '"/></g>'
+      : '<g class="leg leg-l"><rect x="45" y="100" width="14" height="48" rx="7" fill="' + pants + '"/><rect x="42" y="144" width="19" height="13" rx="6" fill="' + shoe + '"/></g>' +
+        '<g class="leg leg-r"><rect x="61" y="100" width="14" height="48" rx="7" fill="' + pants + '"/><rect x="59" y="144" width="19" height="13" rx="6" fill="' + shoe + '"/></g>') +
+    (skirt ? '<path d="M' + (tx - 4) + ' ' + (tby + tbh - 14) + 'h' + (bw + 8) + 'l7 26H' + (tx - 11) + 'z" fill="' + shirt2 + '"/>' : '') +
+    /* 목 */
+    '<rect x="54" y="62" width="12" height="18" rx="5" fill="' + skin + '"/>' +
+    /* 팔 */
+    '<g class="arm arm-l"><rect x="' + (tx - 13) + '" y="78" width="13" height="34" rx="6.5" fill="' + shirt + '"/>' +
+      '<circle cx="' + (tx - 6.5) + '" cy="114" r="6.2" fill="' + skin + '"/></g>' +
+    '<g class="arm arm-r"><rect x="' + (tx + bw) + '" y="78" width="13" height="34" rx="6.5" fill="' + shirt + '"/>' +
+      '<circle cx="' + (tx + bw + 6.5) + '" cy="114" r="6.2" fill="' + skin + '"/></g>' +
+    /* 몸통 */
+    outfitBody +
+    /* 머리 */
+    '<circle cx="60" cy="46" r="25" fill="' + skin + '"/>' +
+    '<ellipse cx="60" cy="68" rx="12" ry="3" fill="' + skin + '"/>' +
+    hairFront +
+    /* 얼굴 */
+    '<ellipse cx="50" cy="48" rx="2.7" ry="3.3" fill="#3A2E2A"/>' +
+    '<ellipse cx="70" cy="48" rx="2.7" ry="3.3" fill="#3A2E2A"/>' +
+    '<circle cx="51" cy="47" r=".9" fill="#fff"/><circle cx="71" cy="47" r=".9" fill="#fff"/>' +
+    '<path d="M45.2 41.5c1.2-1 3-1 4.2 0" stroke="#5A443C" stroke-width="1.3" fill="none" stroke-linecap="round"/>' +
+    '<path d="M70.6 41.5c1.2-1 3-1 4.2 0" stroke="#5A443C" stroke-width="1.3" fill="none" stroke-linecap="round"/>' +
+    '<ellipse cx="42" cy="55" rx="4.2" ry="2.5" fill="#F0A0AC" opacity=".5"/>' +
+    '<ellipse cx="78" cy="55" rx="4.2" ry="2.5" fill="#F0A0AC" opacity=".5"/>' +
+    '<path d="M56.6 56.6c1.4 2.2 5.4 2.2 6.8 0" stroke="#9A5F58" stroke-width="1.6" fill="none" stroke-linecap="round"/>' +
+    labAcc(e) +
+    '</svg>';
+}
+
+function labHair(hair, hair2, style, back) {
+  if (back) {
+    if (style === "long") return '<path d="M60 16c17 0 30 13 30 30v52c0 4-2 6-5 6h-7c3-10 4-22 4-34H38c0 12 1 24 4 34h-7c-3 0-5-2-5-6V46c0-17 13-30 30-30z" fill="' + hair + '"/>' +
+      '<path d="M88 46c4 8 5 20 3 32-1 7-3 12-6 16 3-16 3-33-2-48z" fill="' + hair2 + '" opacity=".55"/>';
+    if (style === "bob") return '<path d="M60 17c17 0 30 13 30 30v16c0 4-2 7-5 9l-3-24H38l-3 24c-3-2-5-5-5-9V47c0-17 13-30 30-30z" fill="' + hair + '"/>';
+    if (style === "pony") return '<path d="M60 17c17 0 30 13 30 30v10c0 4-2 7-5 9l-3-18H38l-3 18c-3-2-5-5-5-9V47c0-17 13-30 30-30z" fill="' + hair + '"/>' +
+      '<path d="M86 50c7 4 11 13 10 24-1 8-4 14-8 18 3-14 2-27-4-36z" fill="' + hair + '"/>';
+    if (style === "bun") return '<circle cx="60" cy="15" r="10" fill="' + hair + '"/>' +
+      '<path d="M60 19c17 0 30 12 30 28v12c0 4-2 7-5 9l-3-20H38l-3 20c-3-2-5-5-5-9V47c0-16 13-28 30-28z" fill="' + hair + '"/>';
+    return '<path d="M60 17c17 0 30 13 30 30v8c0 3-2 6-5 8l-4-17H39l-4 17c-3-2-5-5-5-8v-8c0-17 13-30 30-30z" fill="' + hair + '"/>';
+  }
+  /* 앞머리 · 가르마 */
+  return '<path d="M60 18c-14 0-25 8-28 21 6-7 16-11 28-11s22 4 28 11c-3-13-14-21-28-21z" fill="' + hair2 + '" opacity=".9"/>' +
+    '<path d="M60 22c-9 0-17 4-21 11 5-4 12-6 21-6s16 2 21 6c-4-7-12-11-21-11z" fill="' + hair + '"/>';
+}
+
+function labOutfit(outfit, tx, bw, ty, th, shirt, shirt2, skin, accent, female) {
+  var cx = tx + bw / 2;
+  var base = '<rect x="' + tx + '" y="' + ty + '" width="' + bw + '" height="' + th + '" rx="' + (female ? 18 : 15) + '" fill="' + shirt + '"/>';
+  if (outfit === "suit") {
+    return base +
+      '<path d="M' + cx + ' ' + (ty - 2) + 'l-13 12 13 40 13-40z" fill="' + shirt2 + '"/>' +
+      '<path d="M' + (cx - 11) + ' ' + (ty - 2) + 'l11 14 11-14z" fill="#FFFBF6"/>' +
+      '<circle cx="' + cx + '" cy="' + (ty + 34) + '" r="2" fill="' + accent + '"/>' +
+      '<path d="M' + (tx + 8) + ' ' + (ty + 40) + 'h9" stroke="' + shirt2 + '" stroke-width="2.4" stroke-linecap="round"/>';
+  }
+  if (outfit === "hoodie") {
+    return base +
+      '<path d="M' + (cx - 15) + ' ' + (ty + 4) + 'c0-7 7-11 15-11s15 4 15 11c0 5-7 8-15 8s-15-3-15-8z" fill="' + shirt2 + '"/>' +
+      '<rect x="' + (cx - 9) + '" y="' + (ty + 22) + '" width="18" height="13" rx="4" fill="' + shirt2 + '" opacity=".55"/>' +
+      '<path d="M' + (cx - 5) + ' ' + (ty + 10) + 'v9M' + (cx + 5) + ' ' + (ty + 10) + 'v9" stroke="#FFFBF6" stroke-width="1.8" stroke-linecap="round"/>';
+  }
+  if (outfit === "blouse") {
+    return base +
+      '<path d="M' + cx + ' ' + (ty - 2) + 'l-9 10c3 4 5 6 9 6s6-2 9-6z" fill="#FFFBF6"/>' +
+      '<path d="M' + cx + ' ' + (ty + 12) + 'v6" stroke="' + shirt2 + '" stroke-width="2" stroke-linecap="round"/>' +
+      '<circle cx="' + (cx - 8) + '" cy="' + (ty + 26) + '" r="1.6" fill="#FFFBF6"/><circle cx="' + (cx + 8) + '" cy="' + (ty + 26) + '" r="1.6" fill="#FFFBF6"/>';
+  }
+  if (outfit === "apron") {
+    return base +
+      '<path d="M' + (cx - 14) + ' ' + (ty + 18) + 'h28v22a5 5 0 0 1-5 5h-18a5 5 0 0 1-5-5z" fill="' + shirt2 + '"/>' +
+      '<path d="M' + (cx - 9) + ' ' + (ty + 18) + 'v-9M' + (cx + 9) + ' ' + (ty + 18) + 'v-9" stroke="' + shirt2 + '" stroke-width="2.6"/>' +
+      '<rect x="' + (cx - 6) + '" y="' + (ty + 30) + '" width="12" height="8" rx="2" fill="#FFFBF6" opacity=".5"/>';
+  }
+  /* shirt */
+  return base +
+    '<path d="M' + cx + ' ' + (ty - 2) + 'l-10 12 10 8 10-8z" fill="#FFFBF6"/>' +
+    '<path d="M' + cx + ' ' + (ty + 18) + 'v22" stroke="#FFFBF6" stroke-width="1.6" opacity=".85"/>' +
+    '<circle cx="' + cx + '" cy="' + (ty + 26) + '" r="1.5" fill="' + shirt2 + '"/><circle cx="' + cx + '" cy="' + (ty + 36) + '" r="1.5" fill="' + shirt2 + '"/>';
+}
+
+function labAcc(e) {
+  var a = e.acc, c = e.accent;
+  if (a === "glasses") {
+    return '<g fill="none" stroke="#4A3A33" stroke-width="1.7"><circle cx="50" cy="48" r="7.4"/><circle cx="70" cy="48" r="7.4"/><path d="M57.4 48h5.2"/><path d="M42.6 46.4 37 44"/><path d="M77.4 46.4 83 44"/></g>';
+  }
+  if (a === "headset") {
+    return '<path d="M33 45a27 27 0 0 1 54 0" fill="none" stroke="' + c + '" stroke-width="3" stroke-linecap="round"/>' +
+      '<rect x="27.5" y="43" width="7.5" height="13" rx="3.5" fill="' + c + '"/>' +
+      '<rect x="85" y="43" width="7.5" height="13" rx="3.5" fill="' + c + '"/>' +
+      '<path d="M31.5 56c-1 7 3 10 8.5 10" fill="none" stroke="' + c + '" stroke-width="2" stroke-linecap="round"/>' +
+      '<circle cx="40" cy="66.5" r="2.4" fill="' + c + '"/>';
+  }
+  if (a === "cap") {
+    return '<path d="M33 42c1-14 12-23 27-23s26 9 27 23z" fill="' + c + '"/>' +
+      '<path d="M87 42h11c2.4 0 3.6 2.4 2 4.2l-5.4 5H87z" fill="' + c + '" opacity=".9"/>' +
+      '<circle cx="60" cy="19" r="2.6" fill="#FFFBF6" opacity=".8"/>';
+  }
+  if (a === "phones") {
+    return '<path d="M32 46a28 28 0 0 1 56 0" fill="none" stroke="#3C333A" stroke-width="4.4" stroke-linecap="round"/>' +
+      '<rect x="25.5" y="43" width="10" height="15" rx="4.6" fill="#3C333A"/>' +
+      '<rect x="84.5" y="43" width="10" height="15" rx="4.6" fill="#3C333A"/>' +
+      '<rect x="27.5" y="46" width="6" height="9" rx="3" fill="' + c + '" opacity=".85"/>' +
+      '<rect x="86.5" y="46" width="6" height="9" rx="3" fill="' + c + '" opacity=".85"/>';
+  }
+  return "";
+}
+
+/* ── 고양이 직원(툴이) ─────────────────────────────────── */
+function labCatSVG(e) {
+  var L = e.look, fur = L.fur, fur2 = L.fur2, ear = L.ear;
+  return '<svg viewBox="0 0 120 170" xmlns="http://www.w3.org/2000/svg">' +
+    /* 꼬리 */
+    '<path class="cat-tail" d="M88 138c14 2 20-8 16-20-2-7-8-11-13-12 3 8 11 12 9 21-1 7-6 9-12 11z" fill="' + fur2 + '"/>' +
+    /* 몸통 */
+    '<path d="M60 78c17 0 27 14 27 34 0 18-9 30-27 30s-27-12-27-30c0-20 10-34 27-34z" fill="' + fur + '"/>' +
+    '<ellipse cx="60" cy="120" rx="15" ry="16" fill="#FFF7EF" opacity=".85"/>' +
+    /* 앞발 */
+    '<g class="arm arm-l"><ellipse cx="45" cy="132" rx="8" ry="10" fill="' + fur + '"/></g>' +
+    '<g class="arm arm-r"><ellipse cx="75" cy="132" rx="8" ry="10" fill="' + fur + '"/></g>' +
+    /* 목걸이 */
+    '<path d="M42 84c5 6 11 9 18 9s13-3 18-9" fill="none" stroke="' + L.collar + '" stroke-width="4" stroke-linecap="round"/>' +
+    '<circle cx="60" cy="95" r="5" fill="#E5B85C"/><path d="M60 92.5v5M57.6 94h4.8" stroke="#8A6A21" stroke-width="1.1"/>' +
+    /* 머리 */
+    '<circle cx="60" cy="52" r="27" fill="' + fur + '"/>' +
+    '<path d="M37 32 40 12l16 11z" fill="' + fur + '"/><path d="M83 32 80 12 64 23z" fill="' + fur + '"/>' +
+    '<path d="M41 29 43 18l9 6z" fill="' + ear + '"/><path d="M79 29 77 18l-9 6z" fill="' + ear + '"/>' +
+    '<ellipse cx="60" cy="60" rx="14" ry="10" fill="#FFF7EF" opacity=".9"/>' +
+    /* 눈 */
+    '<path d="M46 48c2.6-3 6.4-3 9 0-2.6 3-6.4 3-9 0z" fill="#3A3238"/>' +
+    '<path d="M65 48c2.6-3 6.4-3 9 0-2.6 3-6.4 3-9 0z" fill="#3A3238"/>' +
+    '<circle cx="49" cy="47" r="1" fill="#fff"/><circle cx="68" cy="47" r="1" fill="#fff"/>' +
+    '<path d="M57 56h6l-3 3.4z" fill="#E08E9B"/>' +
+    '<path d="M60 59.4c0 3-2.6 4.6-5 3.4M60 59.4c0 3 2.6 4.6 5 3.4" fill="none" stroke="#8A6A5A" stroke-width="1.3" stroke-linecap="round"/>' +
+    '<path d="M33 54h9M33 60h9M78 54h9M78 60h9" stroke="#B9A491" stroke-width="1.2" stroke-linecap="round"/>' +
+    '<ellipse cx="40" cy="58" rx="4" ry="2.4" fill="#F0A0AC" opacity=".45"/>' +
+    '<ellipse cx="80" cy="58" rx="4" ry="2.4" fill="#F0A0AC" opacity=".45"/>' +
+    '</svg>';
+}
+
+function el(h){var d=document.createElement('div');d.innerHTML=h;return d.firstChild;}
+window.addEventListener('load',function(){
+  var g1=document.getElementById('g1'), g2=document.getElementById('g2'), g3=document.getElementById('g3');
+  STAFF.forEach(function(e){
+    var c=document.createElement('div'); c.className='card';
+    c.innerHTML=labCharSVG(e)+'<b>'+e.name+'</b><small>'+(e.gender||'')+' · '+e.role+'</small>';
+    c.querySelector('svg').style.height='200px';
+    g1.appendChild(c);
+    var c2=document.createElement('div'); c2.className='card';
+    c2.innerHTML=labCharSVG(e)+'<b>'+e.name+'</b>';
+    c2.querySelector('svg').style.height='88px';
+    g2.appendChild(c2);
+  });
+  var j=STAFF.filter(function(s){return s.id==='jinny';})[0];
+  [['정장',null],['캐주얼','casual']].forEach(function(o){
+    var d=document.createElement('div'); d.className='card';
+    d.innerHTML=labCharSVG(j,o[1])+'<b>지니 '+o[0]+'</b>';
+    d.querySelector('svg').style.height='230px';
+    g3.appendChild(d);
+  });
+});
+</script>
+</body></html>
