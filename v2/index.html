@@ -1341,8 +1341,8 @@ function labCatSVG(e) {
 var labCtx = null;
 var LAB_FLOW = ["대기", "작업중", "보고서 작성", "검증중", "승인 대기", "승인 완료"];
 var LAB_TRAY = {
-  in: { x: 9, y: 42 },
-  out: { x: 91, y: 42 },
+  in: { x: 5, y: 50 },
+  out: { x: 95, y: 50 },
   door: { x: 50, y: 38 }
 };
 
@@ -1378,17 +1378,17 @@ function labDeskSVG(e) {
   if (props[0]) propRight += labPropSVG(props[0], 92);
   if (props[1]) propRight += labPropSVG(props[1], 122);
   return '<svg viewBox="0 0 150 76" xmlns="http://www.w3.org/2000/svg">' +
-    '<g transform="translate(14,4)">' +
-      '<rect x="0" y="0" width="54" height="38" rx="5" fill="#4B4048" stroke="#3A3038" stroke-width="1.5"/>' +
-      '<rect x="3.5" y="3.5" width="47" height="31" rx="3" fill="#FFFCF8"/>' +
-      '<rect x="3.5" y="3.5" width="47" height="31" rx="3" fill="' + accent + '" opacity=".10"/>' +
-      '<rect x="8" y="10" width="20" height="2.4" rx="1.2" fill="' + accent + '" opacity=".85"/>' +
-      '<rect x="8" y="16" width="32" height="2.4" rx="1.2" fill="#C9BEB4"/>' +
-      '<rect x="8" y="22" width="26" height="2.4" rx="1.2" fill="#C9BEB4"/>' +
-      '<rect x="8" y="28" width="18" height="2.4" rx="1.2" fill="#DDD3C9"/>' +
-      '<g transform="translate(36,20) scale(.62)" color="' + accent + '">' + (TOOL_GLYPH[e.tool] || TOOL_GLYPH.tools) + '</g>' +
-      '<rect x="22" y="38" width="10" height="5" fill="#3A3038"/>' +
-      '<rect x="15" y="43" width="24" height="3.6" rx="1.8" fill="#3A3038"/>' +
+    '<g transform="translate(12,8)">' +
+      '<rect x="0" y="0" width="48" height="34" rx="5" fill="#4B4048" stroke="#3A3038" stroke-width="1.5"/>' +
+      '<rect x="3.2" y="3.2" width="41.6" height="27.6" rx="3" fill="#FFFCF8"/>' +
+      '<rect x="3.2" y="3.2" width="41.6" height="27.6" rx="3" fill="' + accent + '" opacity=".10"/>' +
+      '<rect x="7" y="9" width="18" height="2.2" rx="1.1" fill="' + accent + '" opacity=".85"/>' +
+      '<rect x="7" y="14.5" width="28" height="2.2" rx="1.1" fill="#C9BEB4"/>' +
+      '<rect x="7" y="20" width="22" height="2.2" rx="1.1" fill="#C9BEB4"/>' +
+      '<rect x="7" y="25.5" width="15" height="2.2" rx="1.1" fill="#DDD3C9"/>' +
+      '<g transform="translate(31,16.5) scale(.55)" color="' + accent + '">' + (TOOL_GLYPH[e.tool] || TOOL_GLYPH.tools) + '</g>' +
+      '<rect x="19" y="34" width="10" height="5" fill="#3A3038"/>' +
+      '<rect x="12" y="39" width="24" height="3.6" rx="1.8" fill="#3A3038"/>' +
     '</g>' +
     '<path d="M4 48h142l-6 8H10z" fill="#FBF2E6" stroke="#E3CEB5" stroke-width="1.4"/>' +
     '<rect x="10" y="56" width="130" height="9" rx="3" fill="#F1E1CE"/>' +
@@ -1466,24 +1466,24 @@ function labBuildRoom() {
   var plan = labSeatPlan();
   var total = plan.total;
   var rows = Math.ceil(total / cols);
-  var cellW = (W * 0.92) / cols;
+  var cellW = (W * 0.84) / cols;
   var H = Math.max(46, Math.min(cellW * 0.74, 104));
   var roomH = Math.round(112 + rows * (H * 1.52));
   room.style.height = roomH + "px";
 
-  var xOf = function (col) { return cols === 1 ? 50 : (9 + col * (82 / (cols - 1))); };
+  var xOf = function (col) { return cols === 1 ? 50 : (12 + col * (76 / (cols - 1))); };
   var yOf = function (row) { return rows === 1 ? 68 : (54 + row * (36 / (rows - 1))); };
 
   /* 벽면 : 창문 · 대표실 문 · 화이트보드 · 간판 */
   stage.appendChild(labPropEl('<div class="lab-window"></div>'));
   stage.appendChild(labPropEl('<div class="lab-sign">AI 작업실 · ' + plan.plan.length + '명 근무</div>'));
-  stage.appendChild(labPropEl('<svg viewBox="0 0 220 96" style="position:absolute;left:36%;top:8%;width:26%;height:15%">' +
+  stage.appendChild(labPropEl('<svg viewBox="0 0 220 96" style="position:absolute;left:34%;top:11%;width:24%;height:14%">' +
     '<rect x="2" y="2" width="216" height="92" rx="6" fill="#FFFDF9" stroke="#E3D2BE" stroke-width="3"/>' +
     '<rect x="18" y="18" width="46" height="12" rx="2" fill="#F7E2A6"/><rect x="72" y="18" width="40" height="12" rx="2" fill="#F3C9CE"/>' +
     '<rect x="120" y="18" width="52" height="12" rx="2" fill="#CFE0C9"/>' +
     '<path d="M18 44h150M18 56h96M18 68h120" stroke="#C9BEB4" stroke-width="3" stroke-linecap="round"/></svg>'));
   /* 대표실 문 */
-  stage.appendChild(labPropEl('<svg viewBox="0 0 90 120" style="position:absolute;left:44.6%;top:9%;width:11%;height:19%">' +
+  stage.appendChild(labPropEl('<svg viewBox="0 0 90 120" style="position:absolute;left:43.6%;top:10%;width:12.5%;height:21%">' +
     '<rect x="6" y="4" width="78" height="112" rx="5" fill="#F3E3D2" stroke="#DFC9B2" stroke-width="2.5"/>' +
     '<rect x="13" y="12" width="64" height="104" rx="4" fill="#E9D2BB"/>' +
     '<rect x="13" y="12" width="64" height="104" rx="4" fill="url(#doorNope)" opacity="0"/>' +
@@ -1493,14 +1493,14 @@ function labBuildRoom() {
     '<text x="45" y="17.5" font-size="8.5" text-anchor="middle" fill="#FFFBF4" font-family="sans-serif" font-weight="700">대표실</text>' +
     '</svg>'));
   /* 보고함 · 승인함 트레이 */
-  stage.appendChild(labPropEl('<svg viewBox="0 0 100 80" style="position:absolute;left:3.4%;top:33%;width:8%;height:14%">' +
+  stage.appendChild(labPropEl('<svg viewBox="0 0 100 80" style="position:absolute;left:0.6%;top:44%;width:7%;height:13%">' +
     '<rect x="4" y="30" width="92" height="42" rx="5" fill="#F6EADA" stroke="#DFC9B2" stroke-width="2"/>' +
     '<rect x="12" y="18" width="66" height="16" rx="2" fill="#FFFDF8" stroke="#E2D2C0" stroke-width="1.6"/>' +
     '<rect x="16" y="6" width="62" height="14" rx="2" fill="#FFFDF8" stroke="#E2D2C0" stroke-width="1.6"/>' +
     '<rect x="26" y="2" width="40" height="4" rx="2" fill="#C96F5F"/>' +
     '<text x="50" y="66" font-size="13" text-anchor="middle" fill="#A57C46" font-family="sans-serif" font-weight="700">보고함</text>' +
     '</svg>'));
-  stage.appendChild(labPropEl('<svg viewBox="0 0 100 80" style="position:absolute;right:3.4%;top:33%;width:8%;height:14%">' +
+  stage.appendChild(labPropEl('<svg viewBox="0 0 100 80" style="position:absolute;right:0.6%;top:44%;width:7%;height:13%">' +
     '<rect x="4" y="30" width="92" height="42" rx="5" fill="#EFF3E9" stroke="#D4DECA" stroke-width="2"/>' +
     '<rect x="16" y="18" width="66" height="16" rx="2" fill="#FFFDF8" stroke="#DCE4D4" stroke-width="1.6"/>' +
     '<rect x="22" y="8" width="52" height="12" rx="2" fill="#FFFDF8" stroke="#DCE4D4" stroke-width="1.6"/>' +
@@ -1516,7 +1516,7 @@ function labBuildRoom() {
 
     var desk = document.createElement("div");
     desk.className = "seat-desk";
-    desk.style.cssText = "left:" + x + "%;top:" + (y + 1) + "%;width:" + (H * 1.5) + "px;height:" + (H * 0.76) + "px;";
+    desk.style.cssText = "left:" + x + "%;top:" + (y + 1) + "%;width:" + (H * 1.42) + "px;height:" + (H * 0.72) + "px;";
     desk.innerHTML = labDeskSVG(item.emp);
     stage.appendChild(desk);
 
@@ -1560,7 +1560,7 @@ function labBuildRoom() {
     stage.appendChild(hollow);
     var d2 = document.createElement("div");
     d2.className = "seat-desk";
-    d2.style.cssText = "left:" + ex + "%;top:" + (ey + 1) + "%;width:" + (H * 1.5) + "px;height:" + (H * 0.76) + "px;opacity:.5";
+    d2.style.cssText = "left:" + ex + "%;top:" + (ey + 1) + "%;width:" + (H * 1.42) + "px;height:" + (H * 0.72) + "px;opacity:.5";
     d2.innerHTML = labDeskSVG({ tool: "tools", accent: "#B7A493", props: [] });
     stage.appendChild(d2);
     var pl = document.createElement("div");
