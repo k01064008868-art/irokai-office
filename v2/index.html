@@ -277,6 +277,17 @@ main{display:flex;flex-direction:column;margin:auto 0;min-height:0}
 }
 .chip-link:hover{background:var(--rose-soft);border-color:var(--rose);text-decoration:none}
 /* ══ AI 작업실 (2026-12 확장 · 추가분) ══════════════════════════ */
+
+/* 레이아웃 고정 (모달 본문이 flex column 이라 줄어들지 않게) */
+.lab-modal .modal-body{overflow-x:hidden}
+.lab-ceo,.lab-flow,.lab-bar,.lab-room,.lab-boards,.lab-roster,.lab-hint{flex-shrink:0;min-width:0;max-width:100%}
+.lab-ceo{min-width:0;overflow:hidden}
+.ceo-left{min-width:0}
+.ceo-pend{min-width:0}
+.ceo-right{min-width:0}
+.board{min-width:0}
+.lab-roster{min-width:0}
+
 .modal.lab-modal{max-width:1010px}
 @media (max-width:760px){.modal.lab-modal{max-width:100%}}
 
