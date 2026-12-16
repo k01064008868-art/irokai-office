@@ -1353,7 +1353,8 @@ function labSaveState(id, st) {
   var s = labLoadStates(); s[id] = st;
   try { localStorage.setItem(LAB_STATE_KEY, JSON.stringify(s)); } catch (e) {}
 }
-function labStateOf(e) { var s = labLoadStates(); return s[e.id] || e.state || "대기"; }
+/* 업무 상태는 매번 새로 시작합니다(보고서 기록은 저장하지 않음) */
+function labStateOf(e) { return e.state || "대기"; }
 function labLabel(e, st) { return (st === "작업중" && e.workLabel) ? e.workLabel : st; }
 function labBadgeCls(st) {
   if (st === "작업중" || st === "보고서 작성") return "working";
@@ -1724,7 +1725,6 @@ function labRenderBoards() {
 /* ── 상태 전이 ─────────────────────────────────────────── */
 function labSetState(p, st) {
   p.state = st;
-  labSaveState(p.emp.id, st);
   labPaint(p);
   labUpdateCounts();
 }
@@ -1882,9 +1882,7 @@ function labInit() {
     }
     if (labCtx.autoApprove) {
       var pend = labCtx.reports.filter(function (r) { return r.stage === "pending"; });
-      if (pend.length && !labCtx.lastAuto) {
-        labCtx.lastAuto = t;
-      } else if (pend.length && t - labCtx.lastAuto > 5200) {
+      if (pend.length && t - (labCtx.lastAuto || 0) > 5200) {
         labCtx.lastAuto = t;
         labApprove(pend[0].id);
       }
