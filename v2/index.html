@@ -1639,7 +1639,7 @@ function labAddReport(p) {
     if (!labCtx) return;
     var t = labCtx.reports.filter(function (x) { return x.id === r.id; })[0];
     if (t && t.stage === "in") { t.stage = "review"; labRenderBoards(); }
-  }, 3600));
+  }, 2600));
   /* 검토 중 → 대표 승인 대기 (그 직원도 함께 올라감) */
   labCtx.timers.push(setTimeout(function () {
     if (!labCtx) return;
@@ -1655,7 +1655,7 @@ function labAddReport(p) {
       });
     }
     labRenderBoards();
-  }, 7600));
+  }, 5400));
   labRenderBoards();
   return r;
 }
@@ -1740,7 +1740,10 @@ function labStep(p, manual) {
   else if (p.state === "작업중") next = "보고서 작성";
   else next = "작업중";
 
-  p.nextAt = nowMs() + (manual ? 2600 : 3600 + Math.random() * 4200);
+  var hold = 3600 + Math.random() * 4200;
+  if (next === "작업중") hold = 7000 + Math.random() * 6000;
+  if (next === "보고서 작성") hold = 3200 + Math.random() * 2200;
+  p.nextAt = nowMs() + (manual ? 2600 : hold);
   labSetState(p, next);
 
   if (next === "작업중") {
@@ -1749,6 +1752,13 @@ function labStep(p, manual) {
   } else if (next === "보고서 작성") {
     labBubble(p, (p.emp.report || "보고서") + " 정리하고 있어요 ✍️");
   } else if (next === "검증중") {
+    var pipe = labCtx.people.filter(function (x) { return x.state === "검증중" || x.state === "승인 대기"; }).length;
+    if (pipe >= 4) {
+      labSetState(p, "보고서 작성");
+      p.nextAt = nowMs() + 3000 + Math.random() * 2000;
+      labBubble(p, "보고 차례 기다리는 중이에요 🗂️", 2000);
+      return;
+    }
     labAddReport(p);
     labBubble(p, "보고서 올렸어요 → 보고함 📥", 2600);
     labWalkTo(p, LAB_TRAY.in.x, LAB_TRAY.in.y, function () {
@@ -1882,7 +1892,7 @@ function labInit() {
     }
     if (labCtx.autoApprove) {
       var pend = labCtx.reports.filter(function (r) { return r.stage === "pending"; });
-      if (pend.length && t - (labCtx.lastAuto || 0) > 5200) {
+      if (pend.length && t - (labCtx.lastAuto || 0) > 3200) {
         labCtx.lastAuto = t;
         labApprove(pend[0].id);
       }
