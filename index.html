@@ -137,20 +137,20 @@ main{display:flex;flex-direction:column;margin:auto 0;min-height:0}
   100%{transform:translateY(0) scale(1)}
 }
 .pet-bubble{
-  position:absolute;left:50%;bottom:calc(100% + 3px);
-  transform:translateX(-50%) translateY(3px);
-  padding:3px 8px;border-radius:999px;
-  background:rgba(255,251,240,.95);
-  border:1px solid #D2B470;
-  box-shadow:0 4px 10px -5px rgba(90,60,20,.35);
-  color:#7A571A;font-family:"Nanum Myeongjo","Noto Serif KR","Batang",Georgia,serif;
-  font-size:10px;font-weight:700;letter-spacing:.02em;
+  position:absolute;left:50%;bottom:calc(100% + 1px);
+  transform:translateX(-50%) translateY(1px);
+  padding:1px 5px;border-radius:999px;
+  background:rgba(255,252,246,.82);
+  border:1px solid rgba(196,158,92,.42);
+  box-shadow:0 2px 5px -4px rgba(90,60,20,.24);
+  color:rgba(122,87,26,.88);font-family:"Nanum Myeongjo","Noto Serif KR","Batang",Georgia,serif;
+  font-size:7px;font-weight:600;letter-spacing:0;
   white-space:nowrap;pointer-events:none;
   opacity:0;transition:opacity .2s ease, transform .2s ease;
 }
 .pet-bubble.show{opacity:1;transform:translateX(-50%) translateY(0)}
 @media (max-width:640px){
-  .pet-bubble{font-size:9px;padding:2px 7px}
+  .pet-bubble{font-size:6.5px;padding:1px 5px}
 }
 
 .pin{
@@ -554,13 +554,13 @@ const PET_SHEETS = {
 };
 
 const ZONES = [
-  { id:"jinny",   x:50, y:56, sheet:"s3", frame:1, say:"지니와 업무 체크 중이에요" },
-  { id:"lecture", x:27, y:36, sheet:"s3", frame:0, say:"강의 중이에요" },
-  { id:"books",   x:21, y:74, sheet:"s3", frame:2, say:"전자책 정리 중이에요" },
-  { id:"studio",  x:48, y:86, sheet:"s3", frame:4, say:"쇼츠 촬영 중이에요" },
-  { id:"klaunch", x:75, y:72, sheet:"s3", frame:1, say:"K-런치 랩 점검 중이에요" },
-  { id:"memo",    x:76, y:41, sheet:"s3", frame:3, say:"쉼터에서 쉬는 중이에요" },
-  { id:"lab",     x:24, y:59, sheet:"s3", frame:5, say:"작업실 확인 중이에요" }
+  { id:"jinny",   x:50, y:56, sheet:"s3", frame:1, say:"업무 체크 중" },
+  { id:"lecture", x:27, y:36, sheet:"s3", frame:0, say:"강의 중" },
+  { id:"books",   x:21, y:74, sheet:"s3", frame:2, say:"전자책 정리 중" },
+  { id:"studio",  x:48, y:86, sheet:"s3", frame:4, say:"촬영 중" },
+  { id:"klaunch", x:75, y:72, sheet:"s3", frame:1, say:"K-런치 랩 점검" },
+  { id:"memo",    x:76, y:41, sheet:"s3", frame:3, say:"쉬는 중" },
+  { id:"lab",     x:24, y:59, sheet:"s3", frame:5, say:"작업실 확인 중" }
 ];
 
 const ROOMS = {
@@ -848,7 +848,7 @@ function walkToZone(zone) {
   petState.ty = zone.y;
   petState.walking = true;
   petState.pendingZone = zone;
-  petSay("이동 중이에요", 1600);
+  petSay("이동 중", 1200);
 }
 
 let autoTimer = 0;
@@ -887,7 +887,7 @@ function loop(now) {
       const z = petState.pendingZone;
       if (z) {
         setPetPose(z.sheet, z.frame);
-        petSay(z.say, 3200);
+        petSay(z.say, 2200);
       } else {
         setPetPose("s1", 0);
       }
@@ -925,7 +925,7 @@ petEl.addEventListener("click", e => {
   const pick = TOUCH_LINES[Math.floor(Math.random() * TOUCH_LINES.length)];
   setPetPose(pick.sheet, pick.frame);
   petHop();
-  petSay(pick.say, 2200);
+  petSay(pick.say, 1800);
 });
 
 autoBtn.addEventListener("click", () => {
