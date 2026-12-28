@@ -137,19 +137,20 @@ main{display:flex;flex-direction:column;margin:auto 0;min-height:0}
   100%{transform:translateY(0) scale(1)}
 }
 .pet-bubble{
-  position:absolute;left:50%;bottom:calc(100% + 4px);
-  transform:translateX(-50%) translateY(4px);
-  padding:5px 10px;border-radius:12px;
-  background:rgba(255,253,251,.96);
-  border:1px solid rgba(217,123,143,.45);
-  box-shadow:0 8px 20px -6px rgba(80,45,38,.28);
-  font-size:11.5px;font-weight:700;color:var(--ink);
+  position:absolute;left:50%;bottom:calc(100% + 3px);
+  transform:translateX(-50%) translateY(3px);
+  padding:3px 8px;border-radius:999px;
+  background:rgba(255,251,240,.95);
+  border:1px solid #D2B470;
+  box-shadow:0 4px 10px -5px rgba(90,60,20,.35);
+  color:#7A571A;font-family:"Nanum Myeongjo","Noto Serif KR","Batang",Georgia,serif;
+  font-size:10px;font-weight:700;letter-spacing:.02em;
   white-space:nowrap;pointer-events:none;
   opacity:0;transition:opacity .2s ease, transform .2s ease;
 }
 .pet-bubble.show{opacity:1;transform:translateX(-50%) translateY(0)}
 @media (max-width:640px){
-  .pet-bubble{font-size:10px;padding:4px 8px}
+  .pet-bubble{font-size:9px;padding:2px 7px}
 }
 
 .pin{
@@ -395,14 +396,16 @@ main{display:flex;flex-direction:column;margin:auto 0;min-height:0}
 @keyframes labTail{0%,100%{transform:rotate(0)}50%{transform:rotate(-9deg)}}
 .emp.walking{z-index:900!important}
 
-.emp-bubble{position:absolute;left:50%;top:-6px;transform:translate(-50%,-100%) translateY(6px);
-  padding:5px 10px;border-radius:12px;background:rgba(255,253,251,.97);border:1px solid rgba(217,123,143,.5);
-  box-shadow:0 10px 22px -8px rgba(80,45,38,.35);font-size:11.5px;font-weight:700;color:var(--ink);
+.emp-bubble{position:absolute;left:50%;top:-4px;transform:translate(-50%,-100%) translateY(4px);
+  padding:2px 7px;border-radius:999px;background:rgba(255,252,244,.95);border:1px solid #D2B470;
+  box-shadow:0 4px 10px -5px rgba(90,60,20,.35);font-size:10px;font-weight:700;color:#7A571A;
+  font-family:"Nanum Myeongjo","Noto Serif KR","Batang",Georgia,serif;letter-spacing:.02em;
   white-space:nowrap;pointer-events:none;opacity:0;transition:opacity .2s ease,transform .2s ease;z-index:5}
 .emp-bubble.show{opacity:1;transform:translate(-50%,-100%) translateY(0)}
-.emp-bubble::after{content:"";position:absolute;left:50%;bottom:-5px;width:8px;height:8px;
-  transform:translateX(-50%) rotate(45deg);background:rgba(255,253,251,.97);
-  border-right:1px solid rgba(217,123,143,.5);border-bottom:1px solid rgba(217,123,143,.5)}
+.emp-bubble::after{content:"";position:absolute;left:50%;bottom:-4px;width:6px;height:6px;
+  transform:translateX(-50%) rotate(45deg);background:rgba(255,252,244,.95);
+  border-right:1px solid #D2B470;border-bottom:1px solid #D2B470}
+#lab-stage.no-bubble .emp-bubble{display:none}
 
 .seat-desk{position:absolute;transform:translate(-50%,-100%);pointer-events:none;z-index:22}
 .seat-desk svg{display:block;width:100%;height:100%;overflow:visible}
@@ -551,13 +554,13 @@ const PET_SHEETS = {
 };
 
 const ZONES = [
-  { id:"jinny",   x:50, y:56, sheet:"s3", frame:1, say:"지니랑 세팅 체크 중 💻" },
-  { id:"lecture", x:27, y:36, sheet:"s3", frame:0, say:"12/2 강의 리허설 중 🎤" },
-  { id:"books",   x:21, y:74, sheet:"s3", frame:2, say:"전자책 서재 정리 중 📚" },
-  { id:"studio",  x:48, y:86, sheet:"s3", frame:4, say:"치비 쇼츠 촬영 중 🎬" },
-  { id:"klaunch", x:75, y:72, sheet:"s3", frame:1, say:"수익화 8종 가동 중 🚀" },
-  { id:"memo",    x:76, y:41, sheet:"s3", frame:3, say:"잠깐 커피 타임 ☕" },
-  { id:"lab",     x:24, y:59, sheet:"s3", frame:5, say:"AI 작업실 직원들 점검 중 👥" }
+  { id:"jinny",   x:50, y:56, sheet:"s3", frame:1, say:"지니와 업무 체크 중이에요" },
+  { id:"lecture", x:27, y:36, sheet:"s3", frame:0, say:"강의 중이에요" },
+  { id:"books",   x:21, y:74, sheet:"s3", frame:2, say:"전자책 정리 중이에요" },
+  { id:"studio",  x:48, y:86, sheet:"s3", frame:4, say:"쇼츠 촬영 중이에요" },
+  { id:"klaunch", x:75, y:72, sheet:"s3", frame:1, say:"K-런치 랩 점검 중이에요" },
+  { id:"memo",    x:76, y:41, sheet:"s3", frame:3, say:"쉼터에서 쉬는 중이에요" },
+  { id:"lab",     x:24, y:59, sheet:"s3", frame:5, say:"작업실 확인 중이에요" }
 ];
 
 const ROOMS = {
@@ -772,7 +775,7 @@ const ROOMS = {
             '<span class="lab-stat seat">좌석 <b id="lab-n-seat">10</b></span>' +
           '</div>' +
           '<div class="lab-tools">' +
-            '<button class="lab-btn on" id="lab-walk-btn">🚶 돌아다니기 ON</button>' +
+            '<button class="lab-btn on" id="lab-walk-btn">💬 말풍선 ON</button>' +
             '<button class="lab-btn" id="lab-outfit-btn">👔 지니 정장</button>' +
             '<button class="lab-btn" id="lab-step-btn">⏩ 한 단계 진행</button>' +
             '<button class="lab-btn" id="lab-reset-btn">↺ 처음으로</button>' +
@@ -845,7 +848,7 @@ function walkToZone(zone) {
   petState.ty = zone.y;
   petState.walking = true;
   petState.pendingZone = zone;
-  petSay("이동 중이에요! 🐾", 1400);
+  petSay("이동 중이에요", 1600);
 }
 
 let autoTimer = 0;
@@ -1062,6 +1065,7 @@ var TOOL_GLYPH = {
   tools: '<path d="M11.2 3.4c1.6 0 2.9 1.3 2.9 2.9 0 .5-.1 1-.4 1.4l2.2 2.2c.4-.3.9-.4 1.4-.4 1.6 0 2.9 1.3 2.9 2.9s-1.3 2.9-2.9 2.9-2.9-1.3-2.9-2.9c0-.5.1-1 .4-1.4l-2.2-2.2c-.4.3-.9.4-1.4.4-1.6 0-2.9-1.3-2.9-2.9S9.6 3.4 11.2 3.4z" fill="currentColor" opacity=".85"/>' +
     '<path d="M8.4 13.2 3.6 18a2.3 2.3 0 0 0 3.2 3.2l4.8-4.8z" fill="currentColor"/>',
   jinny: '<path d="M12 3.1 14 8l5.3.5-4 3.5 1.2 5.2L12 14.4l-4.5 2.8 1.2-5.2-4-3.5L10 8z" fill="currentColor"/>',
+  sky: '<path d="M5.6 18.4V6.2l6.4 5.8 6.4-5.8v12.2" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>',
   jin: '<rect x="5" y="4.6" width="14" height="16" rx="2.6" fill="none" stroke="currentColor" stroke-width="1.8"/>' +
     '<rect x="9.2" y="3" width="5.6" height="3.6" rx="1.4" fill="currentColor"/>' +
     '<path d="M8.6 10.4h6.8M8.6 14h4.6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>'
@@ -1096,7 +1100,7 @@ var STAFF = [
     walkSay: ["검증 자료 가지고 올게요 📂", "회의실에서 짚고 올게요."]
   },
   {
-    id: "gemini", name: "제미나이", role: "조사 · 자료", tool: "gemini", kind: "human", report: "자료 조사 보고서",
+    id: "gemini", name: "제미", role: "조사 · 자료", tool: "gemini", kind: "human", report: "자료 조사 보고서",
     gender: "f", accent: "#8A86C4", outfit: "blouse", hair: "pony", acc: "star", state: "작업중", h: 0.98, props: ["books"],
     look: { skin: "#FCE3D4", hair: "#5C4139", hair2: "#462F29", shirt: "#B0AAD9", shirt2: "#938DC6", pants: "#6A6486", shoe: "#4A4560", skirt: false },
     say: ["최신 자료 열두 건 찾아서 정리했어요.", "이 주제, 요즘 이렇게 흘러가고 있어요.", "비교표로 묶어 뒀어요. 보실래요?"],
@@ -1146,6 +1150,14 @@ var STAFF = [
     look: { skin: "#F6DBCA", hair: "#302428", hair2: "#211819", shirt: "#6E5763", shirt2: "#594551", pants: "#463741", shoe: "#2F2529", skirt: true },
     say: ["이번 건은 지시서부터 다시 잡을게요.", "진행 상황 표로 정리해서 올릴게요.", "결재만 해 주시면 바로 돌리겠습니다."],
     walkSay: ["회의실에서 잠깐 정리하고 올게요.", "자료 확인하고 올게요."]
+  }
+  ,
+  {
+    id: "sky", name: "스카이", tag: "네이버", role: "네이버 블로그·노출 점검", tool: "sky", kind: "human", report: "네이버 블로그·노출 점검",
+    gender: "f", accent: "#2F9E6B", outfit: "hoodie", hair: "bob", acc: "star", state: "작업중", h: 0.98, props: ["laptop"],
+    look: { skin: "#FBE3D6", hair: "#3E4A3C", hair2: "#2C362B", shirt: "#7FC49E", shirt2: "#5FAE86", pants: "#4F6257", shoe: "#3A473F", skirt: false },
+    say: ["네이버 최적화 확인 중이에요.", "네이버 쪽 노출을 점검하고 있어요."],
+    walkSay: ["네이버 쪽 확인하고 올게요 🌿"]
   }
 ];
 
@@ -1580,12 +1592,25 @@ function labBuildRoom() {
 }
 
 /* ── 상태 표시 ─────────────────────────────────────────── */
+function labStatusText(p) {
+  if (!p) return "";
+  var n = p.emp.name || "";
+  var st = p.state || "";
+  var w = st === "작업중" ? "작업 중" : st === "검증중" ? "검증 중" : st === "보고서 작성" ? "보고 중" :
+          st === "승인 대기" ? "승인 대기" : st === "승인 완료" ? "승인 완료" : "대기 중";
+  return n + " " + w;
+}
+function labKeepBubble(p) {
+  if (!p || !p.bubble) return;
+  p.bubble.textContent = labStatusText(p);
+  p.bubble.classList.add("show");
+}
 function labBubble(p, msg, ms) {
   if (!p || !p.bubble) return;
   p.bubble.textContent = msg;
   p.bubble.classList.add("show");
   clearTimeout(p.bubbleT);
-  p.bubbleT = setTimeout(function () { p.bubble.classList.remove("show"); }, ms || 2600);
+  p.bubbleT = setTimeout(function () { if (labCtx && p.bubble) { p.bubble.textContent = labStatusText(p); p.bubble.classList.add("show"); } }, ms || 2600);
 }
 function labHop(p) {
   if (!p || !p.el) return;
@@ -1595,6 +1620,7 @@ function labHop(p) {
 }
 function labPaint(p) {
   if (!p || !p.el) return;
+  labKeepBubble(p);
   var cls = labBadgeCls(p.state);
   p.el.classList.toggle("is-working", cls === "working");
   p.el.classList.toggle("is-away", cls === "wait" || cls === "done");
@@ -1652,12 +1678,7 @@ function labAddReport(p) {
     var who = labCtx.people.filter(function (x) { return x.emp.id === r.empId; })[0];
     if (who && who.state === "검증중") {
       labSetState(who, "승인 대기");
-      labBubble(who, "대표님 승인 기다리는 중이에요", 2400);
-      who.el.classList.add("carry");
-      labWalkTo(who, LAB_TRAY.out.x, LAB_TRAY.out.y, function () {
-        who.el.classList.remove("carry");
-        who.holdT = setTimeout(function () { labWalkTo(who, who.homeX, who.homeY); }, 600);
-      });
+      labBubble(who, "승인 대기 중", 1800);
     }
     labRenderBoards();
   }, 5400));
@@ -1682,7 +1703,7 @@ function labApprove(reportId) {
   if (p && p.state === "승인 대기") {
     labSetState(p, "승인 완료");
     labHop(p);
-    labBubble(p, "승인됐어요! 다음 작업 갑니다 ✅", 2400);
+    labBubble(p, "승인 완료 ✅", 1800);
     p.nextAt = nowMs() + 3000;
   }
   labRenderBoards();
@@ -1736,7 +1757,7 @@ function labSetState(p, st) {
 function labStep(p, manual) {
   if (!labCtx || !p) return;
   if (p.state === "검증중" || p.state === "승인 대기") {
-    labBubble(p, "보고 올리고 대표님 승인 기다리는 중이에요", 1800);
+    labBubble(p, "승인 대기 중", 1800);
     return;
   }
   var next;
@@ -1752,27 +1773,21 @@ function labStep(p, manual) {
   labSetState(p, next);
 
   if (next === "작업중") {
-    labBubble(p, labPick(p.emp.say));
     labHop(p);
   } else if (next === "보고서 작성") {
-    labBubble(p, (p.emp.report || "보고서") + " 정리하고 있어요 ✍️");
+    labBubble(p, "보고서 작성 중", 1800);
   } else if (next === "검증중") {
     var pipe = labCtx.people.filter(function (x) { return x.state === "검증중" || x.state === "승인 대기"; }).length;
     if (pipe >= 4) {
       labSetState(p, "보고서 작성");
       p.nextAt = nowMs() + 3000 + Math.random() * 2000;
-      labBubble(p, "보고 차례 기다리는 중이에요 🗂️", 2000);
+      labBubble(p, "보고 차례 대기", 1800);
       return;
     }
     labAddReport(p);
-    labBubble(p, "보고서 올렸어요 → 보고함 📥", 2600);
-    p.el.classList.add("carry");
-    labWalkTo(p, LAB_TRAY.in.x, LAB_TRAY.in.y, function () {
-      p.el.classList.remove("carry");
-      p.holdT = setTimeout(function () { labWalkTo(p, p.homeX, p.homeY); }, 600);
-    });
+    labBubble(p, "보고함에 올림 📥", 2000);
   } else if (next === "대기") {
-    labBubble(p, "다음 일감 기다리는 중이에요 ☕", 2000);
+    labBubble(p, "대기 중", 1800);
   }
 }
 
@@ -1794,28 +1809,15 @@ function labWalkTo(p, tx, ty, done) {
   }, dur + 60);
 }
 function labStroll(p) {
-  if (!p || p.walking || !p.el || p.state === "승인 대기") return;
-  var spots = [
-    { x: 10, y: 76, line: ["복사기 다녀올게요 🖨️", "출력물 챙기고 올게요."] },
-    { x: 50, y: 40, line: ["대표실 앞에서 잠깐 볼게요.", "화이트보드에 정리하고 올게요 ✏️"] },
-    { x: 88, y: 60, line: ["자료 서가 뒤져 보고 올게요 📚", "파일 찾아서 올게요."] },
-    { x: 26, y: 92, line: ["커피 한 잔 하고 올게요 ☕", "물 한 잔 마시고 올게요."] }
-  ];
-  var spot = labPick(spots);
-  p.walking = true;
-  labWalkTo(p, spot.x, spot.y, function () {
-    if (Math.random() < 0.6) labBubble(p, labPick(spot.line), 2200);
-    p.holdT = setTimeout(function () {
-      labWalkTo(p, p.homeX, p.homeY, function () { p.walking = false; });
-    }, 1500 + Math.random() * 2000);
-  });
+  /* 직원은 제자리에 — 돌아다니지 않음 */
+  return;
 }
 
 /* ── 초기화 · 정리 ────────────────────────────────────── */
 function labInit() {
   var plan = labSeatPlan();
   labCtx = {
-    people: [], total: plan.total, walkOn: true, autoApprove: true,
+    people: [], total: plan.total, walkOn: false, bubbleOn: true, autoApprove: true,
     reports: [], seq: 0, timers: [],
     outfit: (function () { try { return localStorage.getItem(LAB_OUTFIT_KEY) || "suit"; } catch (e) { return "suit"; } })()
   };
@@ -1825,10 +1827,13 @@ function labInit() {
   var walkBtn = document.getElementById("lab-walk-btn");
   if (walkBtn) {
     walkBtn.classList.toggle("on", true);
+    walkBtn.textContent = "💬 말풍선 ON";
     walkBtn.addEventListener("click", function () {
-      labCtx.walkOn = !labCtx.walkOn;
-      walkBtn.classList.toggle("on", labCtx.walkOn);
-      walkBtn.textContent = labCtx.walkOn ? "🚶 돌아다니기 ON" : "🚶 돌아다니기 OFF";
+      labCtx.bubbleOn = !labCtx.bubbleOn;
+      walkBtn.classList.toggle("on", labCtx.bubbleOn);
+      walkBtn.textContent = labCtx.bubbleOn ? "💬 말풍선 ON" : "💬 말풍선 OFF";
+      var stg = document.getElementById("lab-stage");
+      if (stg) stg.classList.toggle("no-bubble", !labCtx.bubbleOn);
     });
   }
   var outfitBtn = document.getElementById("lab-outfit-btn");
@@ -1845,7 +1850,7 @@ function labInit() {
         tmp.innerHTML = labCharSVG(jp.emp, labCtx.outfit);
         old.parentNode.replaceChild(tmp.firstChild, old);
         labHop(jp);
-        labBubble(jp, labCtx.outfit === "suit" ? "정장으로 갈아입었어요 👔" : "편한 옷으로 갈아입었어요 👕");
+        labBubble(jp, labCtx.outfit === "suit" ? "정장 👔" : "편한 옷 👕", 1800);
       }
     });
   }
@@ -1861,13 +1866,13 @@ function labInit() {
       labCtx.reports = [];
       labCtx.people.forEach(function (p) { p.nextAt = nowMs() + 1200 + Math.random() * 3000; labSetState(p, "대기"); });
       labRenderBoards();
-      labBubble(labCtx.people[0], "처음 상태로 돌렸어요.", 2200);
+      labBubble(labCtx.people[0], "처음으로 ↺", 1600);
     });
   }
   var ceoBtn = document.getElementById("ceo-approve");
   if (ceoBtn) ceoBtn.addEventListener("click", function () {
     var pend = labCtx.reports.filter(function (r) { return r.stage === "pending"; });
-    if (pend.length) labApprove(pend[0].id); else labBubble(labCtx.people[0], "지금은 승인할 보고가 없어요.", 2000);
+    if (pend.length) labApprove(pend[0].id); else labBubble(labCtx.people[0], "승인할 보고 없음", 1600);
   });
   var ceoAll = document.getElementById("ceo-approve-all");
   if (ceoAll) ceoAll.addEventListener("click", labApproveAll);
@@ -1972,7 +1977,7 @@ function labTeardown() {
 
 if (location.hash === "#lab") { setTimeout(function () { openRoom("lab"); }, 500); }
 setPetPose("s3", 1);
-setTimeout(() => petSay("상순 님 오피스 출근 완료! 💻", 2600), 400);
+setTimeout(() => petSay("출근 완료 − 오늘도 화이팅!", 2200), 400);
 scheduleNextAuto();
 requestAnimationFrame(loop);
 </script>
