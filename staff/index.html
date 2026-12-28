@@ -63,8 +63,8 @@ main{display:flex;flex-direction:column;margin:auto 0;min-height:0}
   box-shadow:0 8px 20px -10px rgba(184,91,112,.45);
   flex-shrink:0;
 }
-.brand h1{margin:0;font-size:20px;font-weight:800;letter-spacing:-.02em}
-.brand p{margin:2px 0 0;font-size:13px;color:var(--ink-soft)}
+.brand h1{margin:0;font-size:clamp(18px,4.9vw,20px);font-weight:800;letter-spacing:-.02em;line-height:1.28;word-break:keep-all;text-wrap:balance}
+.brand p{margin:2px 0 0;font-size:13px;color:var(--ink-soft);word-break:keep-all}
 .top-controls{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .pill-btn{
   padding:7px 13px;border-radius:999px;
@@ -110,7 +110,7 @@ main{display:flex;flex-direction:column;margin:auto 0;min-height:0}
   position:absolute;
   left:50%;top:55%;
   transform:translate(-50%,-88%);
-  width:7.2%;min-width:46px;max-width:78px;
+  width:clamp(26px,6.2cqw,62px);
   aspect-ratio:3 / 4;
   z-index:6;
   cursor:pointer;
@@ -138,71 +138,71 @@ main{display:flex;flex-direction:column;margin:auto 0;min-height:0}
   100%{transform:translateY(0) scale(1)}
 }
 .pet-bubble{
-  position:absolute;left:50%;bottom:calc(100% + 3px);
-  transform:translateX(-50%) translateY(3px);
-  padding:3px 8px;border-radius:999px;
-  background:rgba(255,251,240,.95);
-  border:1px solid #D2B470;
-  box-shadow:0 4px 10px -5px rgba(90,60,20,.35);
-  color:#7A571A;font-family:"Nanum Myeongjo","Noto Serif KR","Batang",Georgia,serif;
-  font-size:10px;font-weight:700;letter-spacing:.02em;
+  position:absolute;left:50%;bottom:calc(100% + 2px);
+  transform:translateX(-50%) translateY(2px);
+  padding:2px 7px;border-radius:999px;
+  background:rgba(255,252,246,.93);
+  border:1px solid rgba(196,158,92,.62);
+  box-shadow:0 3px 8px -4px rgba(90,60,20,.28);
+  color:#7A571A;font-family:"Noto Serif KR","Nanum Myeongjo","Batang",Georgia,serif;
+  font-size:9px;font-weight:600;letter-spacing:.01em;line-height:1.35;
   white-space:nowrap;pointer-events:none;
   opacity:0;transition:opacity .2s ease, transform .2s ease;
 }
 .pet-bubble.show{opacity:1;transform:translateX(-50%) translateY(0)}
 @media (max-width:640px){
-  .pet-bubble{font-size:9px;padding:2px 7px}
+  .pet-bubble{font-size:8px;padding:1.5px 6px}
 }
 
-/* ── 골드 팻말(방 이름) · 책상 명패 · 직원 상태 말풍선 ── */
-.plaque{
+/* ── 방 이름(바닥의 옅은 샴페인골드 새김글씨) · 직원 상태 점 ── */
+.room-label{
   position:absolute; transform:translate(-50%,-50%) rotate(var(--rot,0deg));
-  display:inline-flex; align-items:center; justify-content:center;
-  padding:.28em .62em; border-radius:.42em; border:1px solid #B9924B;
-  background:linear-gradient(180deg,#FFF9E6 0%,#F8E9C4 48%,#EED9A4 100%);
-  box-shadow:0 0 0 1px rgba(255,250,232,.9) inset, 0 2px 4px rgba(84,56,14,.32);
-  color:#7A571A; font-family:"Nanum Myeongjo","Noto Serif KR","Batang",Georgia,serif;
-  font-weight:700; font-size:clamp(5.4px,1.0cqw,12px); line-height:1.16; letter-spacing:.07em;
-  text-shadow:0 1px 0 rgba(255,250,236,.85); white-space:nowrap; z-index:5; cursor:pointer;
-  transition:transform .15s ease, filter .15s ease, z-index .15s ease;
+  display:inline-block; margin:0; padding:4px 6px; border:0; border-radius:0;
+  background:none; box-shadow:none; outline:none; -webkit-appearance:none; appearance:none;
+  color:rgba(205,170,102,.95);
+  font-family:"Noto Serif KR","Nanum Myeongjo","Batang","바탕",Georgia,"Times New Roman",serif;
+  font-weight:600; font-size:clamp(7px,1.22cqw,13px); line-height:1; letter-spacing:.12em; text-indent:.12em;
+  white-space:nowrap; z-index:5; cursor:pointer;
+  text-shadow:0 0 3px rgba(72,44,18,.5), 0 1px 1px rgba(255,250,240,.55);
+  transition:color .18s ease, text-shadow .18s ease, transform .18s ease;
+  -webkit-tap-highlight-color:transparent;
 }
-.plaque::before,.plaque::after{
-  content:""; width:.26em; height:.26em; border-radius:50%; flex:none;
-  background:radial-gradient(circle at 35% 30%,#FFF4D0,#B9924B 70%);
-  box-shadow:0 1px 1px rgba(70,45,10,.4);
+.room-label:hover,.room-label:focus-visible{
+  color:rgba(236,206,146,1); text-shadow:0 0 6px rgba(72,44,18,.6), 0 1px 1px rgba(255,252,244,.7);
+  transform:translate(-50%,-50%) rotate(var(--rot,0deg)) scale(1.05);
 }
-.plaque::before{margin-right:.34em}
-.plaque::after{margin-left:.34em}
-.plaque:hover,.plaque:focus-visible{transform:translate(-50%,-50%) rotate(var(--rot,0deg)) scale(1.1); filter:brightness(1.05); outline:none; z-index:8}
-.plaque.vertical{writing-mode:vertical-rl; text-orientation:mixed; letter-spacing:.14em; padding:.62em .26em}
-.plaque.vertical::before{margin:0 0 .32em}
-.plaque.vertical::after{margin:.32em 0 0}
-.nameplate{
-  position:absolute; transform:translate(-50%,-50%) rotate(var(--rot,0deg));
-  display:inline-flex; align-items:center; justify-content:center;
-  padding:.22em .46em; border-radius:.32em; border:1px solid #C2A05C;
-  background:linear-gradient(180deg,#FFFBF0,#F5E8C8);
-  box-shadow:0 1px 2px rgba(84,56,14,.3), 0 0 0 1px rgba(255,252,240,.7) inset;
-  color:#7A571A; font-family:"Nanum Myeongjo","Noto Serif KR","Batang",Georgia,serif;
-  font-weight:700; font-size:clamp(5.0px,.86cqw,10.5px); line-height:1.1; letter-spacing:.02em;
-  white-space:nowrap; z-index:4; cursor:default;
-}
-button.nameplate{cursor:pointer}
-button.nameplate:hover,button.nameplate:focus-visible{filter:brightness(1.07);outline:none}
-.nameplate.main{font-size:clamp(5.6px,.95cqw,11.5px); border-color:#B9924B; background:linear-gradient(180deg,#FFF7DF,#F3E0AE)}
-.staff-bubble{
+.staff-mark{
   position:absolute; transform:translate(-50%,-100%);
-  padding:.1em .42em; border-radius:999px;
-  background:rgba(255,252,244,.94); border:1px solid rgba(201,160,85,.8);
-  color:#7A571A; font-size:clamp(4.8px,.8cqw,9.5px); font-weight:700; line-height:1.2;
-  white-space:nowrap; z-index:3; opacity:0; transition:opacity .2s ease;
-  box-shadow:0 2px 4px rgba(90,60,20,.16);
-  font-family:"Nanum Myeongjo","Noto Serif KR","Batang",Georgia,serif; letter-spacing:.02em;
+  display:flex; flex-direction:column; align-items:center; gap:2px;
+  margin:0; padding:0; border:0; background:none; box-shadow:none; outline:none;
+  -webkit-appearance:none; appearance:none; cursor:pointer; z-index:6;
+  -webkit-tap-highlight-color:transparent;
 }
-.staff-bubble.on{opacity:.96}
-.staff-bubble.working::before{content:"● ";color:#4E9C77}
-.staff-bubble.resting::before{content:"● ";color:#D6A244}
-.staff-bubble.unknown::before{content:"● ";color:#A79BAA}
+.staff-mark::after{content:""; position:absolute; inset:-5px -8px;}
+.staff-mark .dot{
+  display:block; width:clamp(6px,.78cqw,8px); height:clamp(6px,.78cqw,8px);
+  border-radius:50%; border:1px solid rgba(255,255,255,.95);
+  background:#b0a6bd; box-shadow:0 1px 2px rgba(60,40,20,.28);
+}
+.staff-mark.working .dot{background:#2e9e62}
+.staff-mark.resting .dot{background:#d4a238}
+.staff-mark.unknown .dot{background:#b0a6bd}
+.staff-mark .nm{
+  display:block; pointer-events:none;
+  color:rgba(70,52,38,.82);
+  font-family:"Pretendard",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;
+  font-weight:700; font-size:clamp(7px,.92cqw,10.5px); line-height:1.05; letter-spacing:-.01em;
+  white-space:nowrap;
+  text-shadow:0 0 2px rgba(255,252,246,.95), 0 1px 2px rgba(255,252,246,.9);
+}
+.staff-mark:hover .nm,.staff-mark:focus-visible .nm{color:rgba(46,32,22,.98)}
+.staff-mark:focus-visible .dot{box-shadow:0 0 0 2px rgba(184,137,84,.55)}
+@container (max-width: 640px){
+  .staff-mark .nm{display:none}
+}
+@media (max-width: 700px){
+  .staff-mark .nm{display:none}
+}
 
 .pin{
   position:absolute;transform:translate(-50%,-50%);
@@ -685,7 +685,7 @@ button.nameplate:hover,button.nameplate:focus-visible{filter:brightness(1.07);ou
     <section class="stage-card">
       <div class="stage-top">
         <span>김상순 님의 이로운 K.AI Lab 오피스</span>
-        <span>골드 팻말 누르면 방이 열려요</span>
+        <span>방 이름을 누르면 방이 열려요</span>
       </div>
 
       <div class="map-box" id="map-box">
@@ -697,37 +697,25 @@ button.nameplate:hover,button.nameplate:focus-visible{filter:brightness(1.07);ou
           <div class="pet-sprite" id="pet-sprite"></div>
         </div>
 
-        <!-- 방 이름 : 출입구 벽의 작은 골드 팻말 -->
-        <button class="plaque" style="left:44.4%;top:38.6%;--rot:34deg" data-room="lecture">강의실</button>
-        <button class="plaque" style="left:53.7%;top:43.2%;--rot:20deg" data-room="memo">쉼터</button>
-        <button class="plaque" style="left:29.2%;top:63.5%;--rot:14deg" data-room="books">서재</button>
-        <button class="plaque" style="left:54.9%;top:68.4%;--rot:19deg" data-room="studio">스튜디오</button>
-        <button class="plaque vertical" style="left:57.5%;top:69.0%" data-room="klaunch">K-런치 랩</button>
-        <button class="plaque" style="left:59.7%;top:47.2%;--rot:20deg" data-room="staffoffice">전문 심사원</button>
+        <!-- 방 이름 : 바닥 빈 공간에 새긴 옅은 샴페인골드 글씨 (박스 없음) -->
+        <button type="button" class="room-label" style="left:12.6%;top:46.9%;--rot:14deg" data-room="lecture">강의실</button>
+        <button type="button" class="room-label" style="left:50.8%;top:35.0%;--rot:10deg" data-room="memo">쉼터</button>
+        <button type="button" class="room-label" style="left:24.6%;top:78.0%;--rot:14deg" data-room="books">서재</button>
+        <button type="button" class="room-label" style="left:45.5%;top:91.4%;--rot:8deg" data-room="studio">스튜디오</button>
+        <button type="button" class="room-label" style="left:45.6%;top:61.6%;--rot:8deg" data-room="klaunch">K-런치 랩</button>
+        <button type="button" class="room-label" style="left:70.3%;top:86.2%;--rot:8deg" data-room="staffoffice">전문 심사원</button>
 
-        <!-- 책상 명패 (골드) -->
-        <button class="nameplate main" style="left:41.4%;top:57.7%;--rot:4deg" data-room="jinny">지니 실장</button>
-        <span class="nameplate" style="left:68.6%;top:43.6%;--rot:18deg">클로드</span>
-        <span class="nameplate" style="left:71.5%;top:40.4%;--rot:18deg">코덱스</span>
-        <span class="nameplate" style="left:77.3%;top:42.0%;--rot:18deg">안티그래비티</span>
-        <span class="nameplate" style="left:83.1%;top:43.6%;--rot:18deg">제미</span>
-        <span class="nameplate" style="left:87.9%;top:46.6%;--rot:18deg">젠스파크</span>
-        <span class="nameplate" style="left:62.5%;top:67.2%;--rot:12deg">진 실장</span>
-        <span class="nameplate" style="left:69.0%;top:78.4%;--rot:22deg">뮤즈</span>
-        <span class="nameplate" style="left:74.2%;top:80.2%;--rot:22deg">스카이</span>
-        <span class="nameplate" style="left:79.8%;top:73.9%;--rot:22deg">툴이</span>
-
-        <!-- 직원 상태 말풍선 (제자리 · 머리 위) -->
-        <div class="staff-bubble" data-so="jinny" style="left:46.3%;top:49.6%">지니</div>
-        <div class="staff-bubble" data-so="claude" style="left:65.8%;top:34.4%">클로드</div>
-        <div class="staff-bubble" data-so="codex" style="left:71.4%;top:29.4%">코덱스</div>
-        <div class="staff-bubble" data-so="antigravity" style="left:76.9%;top:33.3%">안티그래비티</div>
-        <div class="staff-bubble" data-so="gemini" style="left:81.5%;top:36.4%">제미</div>
-        <div class="staff-bubble" data-so="genspark" style="left:88.1%;top:39.6%">젠스파크</div>
-        <div class="staff-bubble" data-so="jin" style="left:61.0%;top:55.2%">진 팀장</div>
-        <div class="staff-bubble" data-so="muse" style="left:66.0%;top:71.0%">뮤즈</div>
-        <div class="staff-bubble" data-so="sky" style="left:76.3%;top:69.3%">스카이</div>
-        <div class="staff-bubble" data-so="toolee" style="left:80.4%;top:66.4%">툴이</div>
+        <!-- 직원 10명 : 머리 위 작은 상태 점 + 이름 (박스·말풍선 없음) -->
+        <button type="button" class="staff-mark unknown" data-so="jinny" style="left:46.2%;top:50.5%"><span class="nm">지니</span><i class="dot"></i></button>
+        <button type="button" class="staff-mark unknown" data-so="claude" style="left:65.2%;top:34.9%"><span class="nm">클로드</span><i class="dot"></i></button>
+        <button type="button" class="staff-mark unknown" data-so="codex" style="left:70.6%;top:29.6%"><span class="nm">코덱스</span><i class="dot"></i></button>
+        <button type="button" class="staff-mark unknown" data-so="antigravity" style="left:76.4%;top:35.2%"><span class="nm">안티그래비티</span><i class="dot"></i></button>
+        <button type="button" class="staff-mark unknown" data-so="gemini" style="left:81.4%;top:37.3%"><span class="nm">제미</span><i class="dot"></i></button>
+        <button type="button" class="staff-mark unknown" data-so="genspark" style="left:86.4%;top:41.9%"><span class="nm">젠스파크</span><i class="dot"></i></button>
+        <button type="button" class="staff-mark unknown" data-so="jin" style="left:60.6%;top:56.1%"><span class="nm">진 팀장</span><i class="dot"></i></button>
+        <button type="button" class="staff-mark unknown" data-so="muse" style="left:65.7%;top:69.8%"><span class="nm">뮤즈</span><i class="dot"></i></button>
+        <button type="button" class="staff-mark unknown" data-so="sky" style="left:75.5%;top:70.8%"><span class="nm">스카이</span><i class="dot"></i></button>
+        <button type="button" class="staff-mark unknown" data-so="toolee" style="left:79.9%;top:67.5%"><span class="nm">툴이</span><i class="dot"></i></button>
       </div>
 
       <nav class="dock" aria-label="공간 바로가기">
@@ -823,13 +811,13 @@ const PET_SHEETS = {
 };
 
 const ZONES = [
-  { id:"jinny",   x:45, y:60, sheet:"s3", frame:1, say:"지니와 업무 체크 중이에요" },
-  { id:"lecture", x:30, y:49, sheet:"s3", frame:0, say:"강의 중이에요" },
-  { id:"books",   x:25, y:73, sheet:"s3", frame:2, say:"서재에서 정리 중이에요" },
-  { id:"studio",  x:47, y:84, sheet:"s3", frame:4, say:"쇼츠 촬영 중이에요" },
-  { id:"klaunch", x:68, y:80, sheet:"s3", frame:1, say:"K-런치 랩 점검 중이에요" },
-  { id:"memo",    x:46, y:32, sheet:"s3", frame:3, say:"쉼터에서 쉬는 중이에요" },
-  { id:"lab",     x:70, y:40, sheet:"s3", frame:5, say:"전문 심사원 작업 확인 중이에요" }
+  { id:"jinny",   x:35.0, y:62.0, sheet:"s3", frame:1, say:"지니와 업무 체크 중이에요" },
+  { id:"lecture", x:30.0, y:49.0, sheet:"s3", frame:0, say:"강의 중이에요" },
+  { id:"books",   x:24.5, y:71.5, sheet:"s3", frame:2, say:"서재에서 정리 중이에요" },
+  { id:"studio",  x:47.0, y:84.0, sheet:"s3", frame:4, say:"쇼츠 촬영 중이에요" },
+  { id:"klaunch", x:33.5, y:60.5, sheet:"s3", frame:1, say:"K-런치 랩 점검 중이에요" },
+  { id:"memo",    x:43.5, y:31.0, sheet:"s3", frame:3, say:"쉼터에서 쉬는 중이에요" },
+  { id:"lab",     x:59.0, y:82.0, sheet:"s3", frame:5, say:"전문 심사원 작업 확인 중이에요" }
 ];
 
 const ROOMS = {
@@ -1014,7 +1002,7 @@ const bubbleEl = document.getElementById("pet-bubble");
 const autoBtn = document.getElementById("auto-walk-btn");
 
 const petState = {
-  x: 54, y: 59,
+  x: 35.0, y: 62.0,
   tx: null, ty: null,
   dir: 1,
   walking: false,
@@ -2192,7 +2180,7 @@ function labTeardown() {
 
 if (location.hash === "#lab") { setTimeout(function () { openRoom("lab"); }, 500); }
 setPetPose("s3", 1);
-setTimeout(() => petSay("상순 님 오피스 출근 완료! 💻", 2600), 400);
+setTimeout(() => petSay("출근 완료 ✨", 2200), 400);
 scheduleNextAuto();
 requestAnimationFrame(loop);
 
@@ -2389,17 +2377,25 @@ requestAnimationFrame(loop);
   if (sheet) sheet.addEventListener("click", function(e){ if (e.target === sheet) closeSheet(); });
   document.addEventListener("keydown", function(e){ if (e.key === "Escape" && sheet && sheet.classList.contains("open")) closeSheet(); });
 
-  function renderMapBubbles(){
-    var bs = document.querySelectorAll(".staff-bubble[data-so]");
+  function renderMapMarks(){
+    var bs = document.querySelectorAll(".staff-mark[data-so]");
     for (var i=0;i<bs.length;i++){
-      var id = bs[i].getAttribute("data-so");
+      var el = bs[i];
+      var id = el.getAttribute("data-so");
       var st = soData.staff.filter(function(x){ return x.id===id; })[0];
-      var nm = st ? String(st.name || "").replace(/\s*\(.*?\)\s*/g, "").trim() : id;
-      var cls = "staff-bubble on ";
-      if (st && st.state === "working") { cls += "working"; bs[i].textContent = "작업 중"; }
-      else if (st && st.state === "resting") { cls += "resting"; bs[i].textContent = "쉬는 중"; }
-      else { cls += "unknown"; bs[i].textContent = "확인 안 됨"; }
-      bs[i].className = cls;
+      var state = (st && st.state) ? st.state : "unknown";
+      el.classList.remove("working","resting","unknown");
+      el.classList.add(state);
+      var nm = el.querySelector(".nm");
+      var label = (st && st.name) ? String(st.name).trim() : (nm ? nm.textContent : id);
+      el.setAttribute("aria-label", label + " · " + STATE_LABEL[state] + " · 지금 하는 일 보기");
+      el.setAttribute("title", label + " · " + STATE_LABEL[state]);
+      if (!el.dataset.bound) {
+        el.dataset.bound = "1";
+        (function(empId){
+          el.addEventListener("click", function(ev){ ev.stopPropagation(); openSheet(empId); });
+        })(id);
+      }
     }
   }
   function drawAll(){
@@ -2413,7 +2409,7 @@ requestAnimationFrame(loop);
     }
     renderScene();
     renderBoard();
-    renderMapBubbles();
+    renderMapMarks();
   }
   function load(){
     fetch(SO_URL, { cache: "no-store" })
